@@ -52,13 +52,13 @@ const A={"Língua Portuguesa":["Interpretação e leitura","Coesão e coerência
 "Física":["Cinemática","Dinâmica e energia","Calorimetria","Ondas e acústica","Lentes e óptica","Eletrodinâmica","Magnetismo"],
 "Redação":["Redação: tema e repertório","Redação: argumentação","Redação: proposta","Redação: norma culta"]};
 const C=[["T","Teoria","Estudar 15 min só desse assunto e refazer."],["L","Leitura","Ler o comando 2 vezes e circular negações."],["A","Atenção/conta","Conferir a conta e escrever os passos."],["C","Chute","Revisar o conceito: chute certo conta como erro."],["P","Pressa/tempo","Treinar com cronômetro, 4 min por questão."]];
-const TK=[["p1","08","Língua Portuguesa","Gramática no texto: 20 questões da lista Gramática e interpretação (117), das mais recentes. Foco: sintaxe da oração, classes e formação de palavras, conectivos",4],["p2","09","Língua Portuguesa","Mais 30 questões da lista Gramática e interpretação (117) + refazer os erros de sintaxe e conectivos",4],["p3","10","Língua Portuguesa","Lista: Literatura e Artes (60): narrador, personagens, temas e contexto das obras",4],["o1","07","Literatura","Lista: Obras obrigatórias (28 questões)",4],["q1","07","Química","Lista: Físico-química (40)",4],["r1","07","Redação","Redação 1 cronometrada (1h15)",4],
+const TK=[["p1","08","Língua Portuguesa","Gramática no texto: 20 questões da lista Gramática e interpretação (117), das mais recentes. Foco: sintaxe da oração, classes e formação de palavras, conectivos",4],["p2","09","Língua Portuguesa","Mais 30 questões da lista Gramática e interpretação (117) + refazer os erros de sintaxe e conectivos",4],["p3","10","Língua Portuguesa","Lista: Literatura e Artes (60): narrador, personagens, temas e contexto das obras",4],["o1","09","Literatura","Lista: Obras obrigatórias (28 questões)",4],["q1","12","Química","Lista: Físico-química (40)",4],["r1","10","Redação","Redação 2 cronometrada (1h15)",4],
 ["f1","08","Física","Lista: Mecânica (32)",4],["f2","08","Física","Lista: Termologia, ondas, óptica e eletricidade (60)",4],["b1","08","Biologia","Lista: Células, genética e corpo humano (61)",4],
-["b2","09","Biologia","Lista: Ecologia, evolução e seres vivos (57)",4],["r2","09","Redação","Redação 2 cronometrada (1h15)",4],["h1","09","História","Lista: História do Brasil (30)",3],["h2","09","História","Lista: História Geral, da América e temas (93, por partes)",3],
-["q2","10","Química","Lista: Geral, inorgânica, orgânica e estequiometria (67, por partes)",4],["o2","10","Literatura","Resumo das 5 obras que ainda não caíram",4],["g1","10","Geografia","Lista: Humana e regional (82)",3],["a1","10","Atualidades","Lista: Atualidades, Sociologia e Filosofia (19)",3],["i1","10","Língua Estrangeira","Lista: Inglês, 29 mais recentes",2],["m1","10","Matemática","Lista: Geometria e trigonometria (44)",1],
+["b2","09","Biologia","Lista: Ecologia, evolução e seres vivos (57)",4],["r2","09","Redação","Redação 1 cronometrada (1h15)",4],["h1","09","História","Lista: História do Brasil (30)",3],["h2","09","História","Lista: História Geral, da América e temas (93, por partes)",3],
+["q2","10","Química","Lista: Geral, inorgânica, orgânica e estequiometria (67, por partes)",4],["o2","10","Literatura","Resumo das 5 obras que ainda não caíram",4],["g1","10","Geografia","Lista: Humana e regional (82)",3],["a1","10","Atualidades","Lista: Atualidades, Sociologia e Filosofia (19)",3],["i1","10","Língua Estrangeira","Lista: Inglês, 29 mais recentes",2],["m1","12","Matemática","Lista: Geometria e trigonometria (44)",1],
 ["s1","11","Simulado","Simulado do 1º dia de 2026: 4h30 reais, começando às 8h20, + correção",4],["e1","12","Revisão","Refazer fichas ativas por matéria; nada novo",4],["n1","13","Revisão","À noite: Natureza e Matemática (só fichas)",4]];
 const PL={4:"Peso 4 · prioridade máxima",3:"Peso 3 · alta",2:"Peso 2 · média",1:"Peso 1 · manutenção"};
-const DIAS=TK.map(t=>t[1]).filter((d,i,a)=>a.indexOf(d)===i),full=d=>"2026-12-"+d;
+const DIAS=["07","08","09","10","11","12","13"],full=d=>"2026-12-"+d;
 const MAT={};for(const m in A)A[m].forEach(a=>MAT[a]=m);
 const $=s=>document.querySelector(s),esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const p2=n=>String(n).padStart(2,"0"),fmt=s=>s.slice(8)+"/"+s.slice(5,7),rid=()=>Math.random().toString(36).slice(2,9);
@@ -69,7 +69,7 @@ const KEY="atacadao-uneb-v1";
 try{const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("uneb-erros-v1")||"null");if(r&&r.f)S=Object.assign({k:{}},r)}catch(e){}
 const done=t=>!!S.k[t[0]];
 function stats(){let q=0,a=0,h=0;for(const d in S.p){q+=+S.p[d].q||0;a+=+S.p[d].a||0;h+=+S.p[d].h||0}
-const k=TK.filter(done).length,s=S.f.filter(f=>f.a>=2).length;return{q,a,h,k,s,pts:a+10*k+3*s}}
+const k=TK.filter(done).length,s=S.f.filter(f=>f.a>=2).length,rv=S.rv||0;return{q,a,h,k,s,rv,pts:a+10*k+3*s+2*rv}}
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(()=>{if(!ME)return;set(ref(db,"users/"+ME+"/tracker"),{j:JSON.stringify(S),t:S.t}).catch(()=>{});set(ref(db,"rank/"+ME),Object.assign(stats(),{n:S.nick||"",u:Date.now()})).catch(()=>{})},800)}
 signInAnonymously(auth).then(async c=>{ME=c.user.uid;
 try{const v=(await get(ref(db,"users/"+ME+"/tracker"))).val();if(v&&v.j){const r=JSON.parse(v.j);if((r.t||0)>(S.t||0))S=Object.assign({k:{}},r)}}catch(e){}
@@ -78,26 +78,27 @@ onValue(ref(db,"rank"),sn=>{const v=sn.val()||{};R=Object.keys(v).map(id=>Object
 const nickCard=()=>`<div class="cd f"><b>Seu apelido no ranking</b><input id="nk" maxlength="20" value="${esc(S.nick||"")}" placeholder="Ex.: João"><button class="pri" data-a="nick">Salvar apelido</button></div>`;
 function derive(){const act=S.f.filter(f=>f.a<2),cnt={};act.forEach(f=>cnt[f.s]=(cnt[f.s]||0)+1);const t=today();
 const nx=f=>f.u?add(f.u,f.a>=1?2:1):add(f.d,1);return{act,cnt,t,nx,due:act.filter(f=>f.u!==t&&t>=nx(f)),alvo:act.filter(f=>cnt[f.s]>=2)}}
+function rvOk(f){const d=derive();if(f.u!==d.t&&d.nx(f)===d.t)S.rv=(S.rv||0)+1}
 function prog(){const g={4:[0,0],3:[0,0],2:[0,0],1:[0,0]};let tw=0,dw=0;TK.forEach(t=>{g[t[4]][1]++;tw+=t[4];if(done(t)){g[t[4]][0]++;dw+=t[4]}});return{g,p:tw?dw/tw:0}}
 function pbars(){const p=prog();return`<div class="cd"><div class="row"><b>Progresso geral (ponderado pelo peso)</b><span class="big">${Math.round(100*p.p)}%</span></div><div class="bar"><i style="width:${100*p.p}%"></i></div>
 ${[4,3,2,1].map(w=>{const[a,b]=p.g[w];return`<div style="margin-top:10px"><div class="row" style="margin:0"><span>${PL[w]}</span><span class="mu">${a}/${b}</span></div><div class="bar g"><i style="width:${b?100*a/b:0}%"></i></div></div>`}).join("")}</div>`}
 const trow=(t,late)=>`<label class="tk"><input type="checkbox" data-a="ck" data-i="${t[0]}" ${done(t)?"checked":""}><span><b>${esc(t[3])}</b><br><span class="mu">${esc(t[2])}${late?" · atrasada":""}</span></span><span class="tag w${t[4]}">Peso ${t[4]}</span></label>`;
 function card(f,d,btn){const al=d.cnt[f.s]>=2&&f.a<2,c=C.find(x=>x[0]===f.c);
 return`<div class="cd"><div class="row"><b>${esc(f.s)}</b><span class="mu">${esc(MAT[f.s]||"Outro")}</span></div>
-<div>${al?'<span class="tag al">ALVO: 5 questões novas</span>':""}<span class="tag">${esc(c?c[0]+" · "+c[1]:"")}</span><span class="tag">${f.a>=2?"Saiu":"Acertos seguidos: "+f.a}</span></div>
+<div>${al?'<span class="tag al">ALVO: 5 questões novas</span>':""}<span class="tag">${esc(c?c[0]+" · "+c[1]:"")}</span><span class="tag">${f.a>=2?"Saiu":"Acertos seguidos: "+f.a}</span>${f.a<2&&d.nx(f)===d.t&&f.u!==d.t?'<span class="tag w3">Em dia: +2 pts</span>':f.a<2&&d.nx(f)<d.t?'<span class="tag al">Atrasada: 0 pts</span>':""}</div>
 <div style="margin:6px 0">${esc(f.r)||'<span class="mu">Sem regra escrita</span>'}</div><div class="mu">${esc(f.o)} · ${fmt(f.d)}</div><div class="row">${btn}</div></div>`}
 function vHoje(){const d=derive(),t=d.t;
 const l=TK.filter(x=>full(x[1])===t||(full(x[1])<t&&!done(x))).sort((a,b)=>b[4]-a[4]);
-let h=(S.nick?"":nickCard())+`<div class="grid"><div class="cd"><div class="big">${d.act.length}</div><div class="mu">fichas ativas</div></div><div class="cd"><div class="big">${d.due.length}</div><div class="mu">para rever agora</div></div><div class="cd"><div class="big">${stats().pts}</div><div class="mu">seus pontos</div></div></div>`;
+let h=(S.nick?"":nickCard())+(d.due.length?`<div class="cd" style="background:var(--or);color:#fff;border-color:var(--dg)"><b>⏰ Revisão do dia: ${d.due.length} ficha${d.due.length===1?"":"s"} na fila.</b><br>Faça antes de qualquer lista nova. Revisão no dia certo vale +2 pontos; atrasada vale 0.</div>`:`<div class="cd"><b>⏰ Revisão do dia</b><br><span class="mu">Nenhuma ficha na fila agora. Fichas novas voltam amanhã (D+1).</span></div>`)+`<div class="grid"><div class="cd"><div class="big">${d.act.length}</div><div class="mu">fichas ativas</div></div><div class="cd"><div class="big">${d.due.length}</div><div class="mu">para rever agora</div></div><div class="cd"><div class="big">${stats().pts}</div><div class="mu">seus pontos</div></div></div>`;
 h+=`<h2>Plano de hoje, do maior peso ao menor</h2><div class="cd">${l.length?l.map(x=>trow(x,full(x[1])<t)).join(""):'<span class="mu">Sem tarefas para hoje. Veja a aba Plano.</span>'}</div>`;
 if(d.alvo.length)h+=`<h2>Alvos: 5 questões novas de cada</h2><div class="cd">${[...new Set(d.alvo.map(f=>f.s))].map(a=>`<span class="tag al">${esc(a)} (${d.cnt[a]})</span>`).join(" ")}</div>`;
 h+=`<h2>Fila de revisão</h2>`+(d.due.length?d.due.map(f=>card(f,d,`<button class="ok" data-a="hit" data-i="${f.id}">Acertei</button><button class="er" data-a="miss" data-i="${f.id}">Errei</button>`)).join(""):`<div class="cd mu">Nada na fila. Corrija uma lista e crie fichas na aba Fichas.</div>`);return h}
 function vPlano(){let h=pbars();
-DIAS.forEach(d=>{const l=TK.filter(x=>x[1]===d).sort((a,b)=>b[4]-a[4]),n=l.filter(done).length;h+=`<h2>${fmt(full(d))} · ${n}/${l.length}</h2><div class="cd">${l.map(x=>trow(x)).join("")}</div>`});
+DIAS.forEach(d=>{const l=TK.filter(x=>x[1]===d).sort((a,b)=>b[4]-a[4]),n=l.filter(done).length;if(!l.length)return;h+=`<h2>${fmt(full(d))} · ${n}/${l.length}</h2><div class="cd">${l.map(x=>trow(x)).join("")}</div>`});
 return h+`<div class="mu">Listas da UNEB no Memorize (da mais recente para a mais antiga). Banco de questões extra: botão do Estuda no topo.</div>`}
 function vFichas(){const d=derive(),ms=Object.keys(A);
 const opt=ms.map(m=>`<optgroup label="${esc(m)}">${A[m].map(a=>`<option>${esc(a)}</option>`).join("")}</optgroup>`).join("");
-let h=`<div class="cd f"><b>Nova ficha</b><select id="fs">${opt}</select><input id="fo" placeholder="Origem (ex.: UNEB 2026 · Obras)"><select id="fc">${C.map(c=>`<option value="${c[0]}">${c[0]} – ${c[1]}</option>`).join("")}</select><textarea id="fr" rows="2" placeholder="Regra certa em 1 linha"></textarea><button class="pri" data-a="add">Salvar ficha</button></div>`;
+let h=`<div class="cd f"><b>Nova ficha</b><select id="fs">${opt}</select><input id="fo" placeholder="Origem (ex.: UNEB 2026 · Obras)"><select id="fc">${C.map(c=>`<option value="${c[0]}">${c[0]} – ${c[1]}</option>`).join("")}</select><textarea id="fr" rows="2" placeholder="Ex.: Pilha: ânodo oxida, cátodo reduz; elétrons vão do ânodo ao cátodo"></textarea><div class="mu"><b>Como escrever a regra:</b> 1 linha, no presente, com o gatilho e o que fazer.<br>• Química: “Pilha: ânodo oxida, cátodo reduz; os elétrons vão do ânodo ao cátodo.”<br>• Português: “‘Embora’ indica concessão (ideia contrária), não causa.”<br>• Matemática: “Área do círculo = π·r². Se o enunciado dá o diâmetro, divida por 2 antes.”<br>• Leitura: “Com ‘exceto’ no comando, circule a palavra e procure a alternativa FALSA.”<br>Evite regras vagas como “estudar mais” ou “prestar atenção”.</div><button class="pri" data-a="add">Salvar ficha</button></div>`;
 h+=`<div class="row"><h2 style="margin:0">Fichas (${S.f.length})</h2><select id="ff" style="width:auto"><option value="">Todas</option>${ms.map(m=>`<option ${m===filt?"selected":""}>${esc(m)}</option>`).join("")}</select></div>`;
 const l=S.f.filter(f=>!filt||MAT[f.s]===filt).slice().reverse();
 return h+(l.length?l.map(f=>card(f,d,`<span class="mu">${f.a>=2?"Fora da fila":f.u===d.t?"Revisada hoje":"Próxima: "+fmt(d.nx(f))}</span><button data-a="del" data-i="${f.id}">${pend===f.id?"Confirmar?":"Apagar"}</button>`)).join(""):`<div class="cd mu">Nenhuma ficha ainda.</div>`)}
@@ -113,9 +114,9 @@ return`<div class="cd"><b>Causa dominante</b><div class="big">${dom?esc(dom[0]+"
 <h2>Assuntos mais errados</h2><div class="cd">${top.length?bars(top,top[0][1]):'<span class="mu">Sem dados</span>'}<div class="mu">Dois ou mais no mesmo assunto = faça 5 questões novas dele.</div></div>
 <h2>Placar diário</h2><div class="cd"><div class="mu">Meta dos aprovados de 2026: 77 de 85 (cerca de 91%).</div><div class="sc"><table><tr><th>Dia</th><th>Questões</th><th>Acertos</th><th>%</th><th>Horas</th></tr>${rows}<tr><th>Total</th><th>${q}</th><th>${a}</th><th>${q?Math.round(100*a/q)+"%":"-"}</th><th>${hh}</th></tr></table></div></div>`}
 function vRank(){const m=stats(),l=R.filter(r=>r.id!==ME).concat([Object.assign({id:ME},m)]).sort((a,b)=>(b.pts||0)-(a.pts||0)),mx=Math.max(1,...l.map(r=>r.pts||0)),md=["🥇","🥈","🥉"];
-let h=nickCard()+`<div class="cd"><b>Pontos = acertos + 10 por tarefa do plano + 3 por ficha que saiu da fila</b><div class="mu">Questões e acertos são digitados por cada um. Vale a honestidade: quem engana só se atrapalha.</div></div>`;
+let h=nickCard()+`<div class="cd"><b>Pontos = acertos + 10 por tarefa do plano + 3 por ficha resolvida + 2 por revisão feita no dia certo</b><div class="mu">Questões e acertos são digitados por cada um. Vale a honestidade: quem engana só se atrapalha.</div></div>`;
 h+=l.map((r,i)=>{const nm=r.id===ME?"Você":(r.n||"Amigo "+(i+1));return`<div class="cd ${r.id===ME?"me":""}"><div class="row"><b>${md[i]||i+1+"º"} ${esc(nm)}</b><span class="big">${r.pts||0}</span></div><div class="bar"><i style="width:${100*(r.pts||0)/mx}%"></i></div>
-<div class="mu" style="margin-top:6px">${r.a||0} acertos em ${r.q||0} questões · ${r.k||0} tarefas · ${r.s||0} fichas resolvidas · ${r.h||0}h</div></div>`}).join("");
+<div class="mu" style="margin-top:6px">${r.a||0} acertos em ${r.q||0} questões · ${r.k||0} tarefas · ${r.s||0} fichas resolvidas · ${r.rv||0} revisões em dia · ${r.h||0}h</div></div>`}).join("");
 return h+(l.length<4?`<div class="mu">Faltam ${4-l.length} do grupo: cada amigo aparece depois de abrir o link uma vez.</div>`:"")}
 function render(){const T=[["hoje","Hoje"],["plano","Plano"],["fichas","Fichas"],["painel","Painel"],["rank","Ranking"]];
 $("#tb").innerHTML=T.map(t=>`<button class="${tab===t[0]?"on":""}" data-a="tab" data-i="${t[0]}">${t[1]}</button>`).join("");
@@ -126,8 +127,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
 if(a==="tab"){tab=i;pend=null}
 else if(a==="nick"){S.nick=$("#nk").value.trim().slice(0,20);save()}
 else if(a==="ck"){S.k[i]=b.checked;save()}
-else if(a==="hit"&&f){f.a++;f.u=today();save()}
-else if(a==="miss"&&f){f.a=0;f.u=today();save()}
+else if(a==="hit"&&f){rvOk(f);f.a++;f.u=today();save()}
+else if(a==="miss"&&f){rvOk(f);f.a=0;f.u=today();save()}
 else if(a==="del"){if(pend===i){S.f=S.f.filter(x=>x.id!==i);pend=null;save()}else pend=i}
 else if(a==="add"){S.f.push({id:rid(),d:today(),o:$("#fo").value.trim()||"Sem origem",s:$("#fs").value,c:$("#fc").value,r:$("#fr").value.trim(),a:0,u:""});save()}
 render()});
