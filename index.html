@@ -175,6 +175,22 @@ body.tv #v{max-width:none;padding:clamp(14px,2.4vw,40px)}
 .tvhs button{font-size:.8em;padding:4px 12px;box-shadow:2px 2px 0 var(--ln)}
 .tvsy{font-size:clamp(12px,.9vw,18px);font-weight:700}
 .tventry{display:block;width:100%;max-width:420px;margin:16px auto 0;padding:14px;font-size:16px;background:var(--ye);color:var(--ln)}
+.hl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.ctf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.ctf .cd{margin:0}.ctf .cd:nth-child(1){background:#fff6cc}.ctf .cd:nth-child(2){background:#ffe8d4}.ctf .cd:nth-child(3){background:#dff5e8}.ctf .cd,.ctf .cd *{color:var(--ln)}.ctf b{display:block;margin-bottom:4px}
+.trl{display:grid;gap:10px;margin-top:10px;position:relative}
+.trn{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:14px;border-radius:18px;font-weight:400;background:var(--cd)}
+.trn.nx{background:#fff6cc}.trn.nx,.trn.nx *{color:var(--ln)}.trn.dm .trc{background:var(--pr);color:#fff}
+.trc{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--ln);background:var(--ye);color:var(--ln);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;font-size:20px}
+.trb{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.trb .bar{margin:4px 0}
+.pat{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.pat .pe{font-size:54px;line-height:1}.pat .pn{font-family:var(--fh);font-size:28px;font-weight:800;line-height:1.05}
+.ptag{display:inline-block;font-size:12px;font-weight:800;padding:1px 9px;border-radius:99px;border:2px solid var(--ln);background:var(--ye);color:var(--ln);white-space:nowrap}
+.pl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1.5px dashed var(--bd)}.pl:last-child{border-bottom:0}.pl.on{font-weight:800;color:var(--or2)}.pl.lk2{opacity:.55}
+.au{max-width:440px;margin:0 auto}.au h1{margin:0 0 4px}.au .stp{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.au .stp i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ye);border:2px solid var(--ln);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--ln)}
+.au .msg{padding:10px 12px;border-radius:12px;border:2px solid var(--ln);background:#bff0d3;color:var(--ln);font-weight:700}
+.au .err{color:var(--er);font-weight:700}
+.newac{display:block;width:100%;max-width:440px;margin:14px auto 0;padding:16px;text-align:left;background:var(--pr);color:#fff;font-weight:400}.newac b{display:block;font-size:17px}
+:root[data-theme="dark"] .trn.nx{background:#3a3320}:root[data-theme="dark"] .trn.nx,:root[data-theme="dark"] .trn.nx *{color:var(--tx)}
+:root[data-theme="dark"] .ctf .cd{background:var(--cd)!important}:root[data-theme="dark"] .ctf .cd,:root[data-theme="dark"] .ctf .cd *{color:var(--tx)}
 </style></head><body>
 <div id="app"><aside id="sb"></aside><div id="sc" data-a="menu"></div><div id="mn"><div id="tp"><button data-a="menu" aria-label="Menu">☰</button><b>Atacadão do Vestibular</b></div><main id="v"></main></div></div>
 <script type="module">
@@ -628,23 +644,28 @@ const $=s=>document.querySelector(s),esc=t=>String(t==null?"":t).replace(/[&<>"'
 const p2=n=>String(n).padStart(2,"0"),fmt=s=>s.slice(8)+"/"+s.slice(5,7),rid=()=>Math.random().toString(36).slice(2,9);
 const ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),today=()=>ymd(new Date());
 const add=(s,n)=>{const d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return ymd(d)};
-let S={f:[],p:{},k:{},t:0},tab="inicio",pend=null,filt="",tm,R=[],N={},ME="",UU=null;
+let S={f:[],p:{},k:{},t:0},cl="",AM="in",LU="",lmsg="",SIGNUP=false,tab="inicio",pend=null,filt="",tm,R=[],N={},ME="",UU=null;
 const KEY="atacadao-uneb-v1";
 try{const r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("uneb-erros-v1")||"null");if(r&&r.f)S=Object.assign({k:{}},r)}catch(e){}
 const done=t=>!!S.k[t[0]];
-function stats(){let q=0,a=0,h=0;for(const d in S.p){q+=+S.p[d].q||0;a+=+S.p[d].a||0;h+=+S.p[d].h||0}
-const k=TK.filter(done).length,s=S.f.filter(f=>f.a>=2).length,rv=S.rv||0,rl=Object.entries(S.rd||{}).filter(([k,v])=>v&&k.includes("~")).length,qo=Object.values(S.qa||{}).filter(x=>x===1).length;return{q,a,h,k,s,rv,rl,qo,pts:a+10*k+3*s+2*rv+Math.floor(rl/4)+qo}}
-function save(){S.t=Date.now();try{if(ME)localStorage.setItem(KEY+"-"+ME,JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(()=>{if(!ME)return;set(ref(db,"users/"+ME+"/tracker"),{j:JSON.stringify(S),t:S.t}).catch(()=>{});set(ref(db,"rank/"+ME),Object.assign(stats(),{n:S.nick||"",v:4,u:Date.now()})).catch(()=>{})},800)}
+function stats(){let q=0,a=0,h=0,da=0,pr=0;for(const d in S.p){const qq=+S.p[d].q||0,aa=+S.p[d].a||0;q+=qq;a+=aa;h+=+S.p[d].h||0;if(qq>=10){da++;const r=aa/qq;pr+=r>=.8?10:r>=.7?5:0}}
+const dn=TK.filter(done),k=dn.length,kw=dn.reduce((x,t)=>x+t[4],0),fc=S.f.length,s=S.f.filter(f=>f.a>=2).length,rv=S.rv||0,rl=Object.entries(S.rd||{}).filter(([k,v])=>v&&k.includes("~")).length,QA=Object.entries(S.qa||{}),qo=QA.filter(([k,x])=>x===1&&!k.startsWith("sx")).length,co=QA.filter(([k,x])=>x===1&&k.startsWith("sx")).length,cr=Object.values(S.cr||{}).filter(Boolean).length,cn=CT.filter(l=>ctP(l).dom).length;
+const m={q,a,h,da,pr,k,kw,fc,s,rv,rl,qo,co,cr,cn,v:5};m.pts=P(m);return m}
+function save(){S.t=Date.now();try{if(ME)localStorage.setItem(KEY+"-"+ME,JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(()=>{if(!ME)return;set(ref(db,"users/"+ME+"/tracker"),{j:JSON.stringify(S),t:S.t}).catch(()=>{});set(ref(db,"rank/"+ME),Object.assign(stats(),{n:S.nick||"",u:Date.now()})).catch(()=>{})},800)}
 const ld=k=>{try{const r=JSON.parse(localStorage.getItem(k)||"null");return r&&r.f?r:null}catch(e){return null}};
 let AUTHRDY=false,lerr="",unsub=null;
 const mail=n=>n.includes("@")?n.trim().toLowerCase():n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")+"@atacadao.app";
-const loginView=()=>`<div style="text-align:center;margin:30px 0 14px"><img src="${LOGO}" alt="" style="width:110px"></div><div class="cd f" style="max-width:420px;margin:0 auto"><b>Entrar no Atacadão do Vestibular</b><div class="mu">Use o mesmo apelido e senha em qualquer aparelho: seus dados e pontos ficam na sua conta. Anote a senha: sem e-mail real não há recuperação.</div><input id="lu" placeholder="Apelido (ex.: joao)" autocapitalize="none" autocomplete="username"><input id="lp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password"><button class="pri" data-a="in">Entrar</button><button data-a="up">Criar conta</button>${lerr?`<div style="color:var(--er)">${esc(lerr)}</div>`:""}</div><button class="tventry" data-a="tvopen">📺 Modo grupo na TV</button>`;
-onAuthStateChanged(auth,async u=>{AUTHRDY=true;
+const loginView=()=>AM==="up"?`<div style="text-align:center;margin:24px 0 14px"><img src="${LOGO}" alt="" style="width:96px"></div><div class="cd f au"><button data-a="goin" style="justify-self:start;width:auto">← Já tenho conta</button><h1>Criar conta</h1><div class="mu">Leva 30 segundos. Depois você volta para a tela de entrar.</div>
+<div class="stp"><i>1</i><span><b>Escolha um apelido.</b> É o seu login e o nome que aparece no ranking. Só letras e números.</span></div><input id="su" placeholder="Apelido (ex.: joao)" autocapitalize="none" autocomplete="username" maxlength="20" value="${esc(LU)}">
+<div class="stp"><i>2</i><span><b>Crie uma senha</b> com 6 ou mais caracteres e anote: sem e-mail real, não há recuperação.</span></div><input id="sp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="new-password"><input id="sp2" type="password" placeholder="Repita a senha" autocomplete="new-password">
+<button class="pri" data-a="up">Criar minha conta</button>${lerr?`<div class="err">${esc(lerr)}</div>`:""}</div>`
+:`<div style="text-align:center;margin:30px 0 14px"><img src="${LOGO}" alt="" style="width:110px"></div><div class="cd f au"><h1>Entrar</h1><div class="mu">Use o mesmo apelido e senha em qualquer aparelho: seus dados e pontos ficam na sua conta.</div>${lmsg?`<div class="msg">${esc(lmsg)}</div>`:""}<input id="lu" placeholder="Apelido (ex.: joao)" autocapitalize="none" autocomplete="username" value="${esc(LU)}"><input id="lp" type="password" placeholder="Senha" autocomplete="current-password"><button class="pri" data-a="in">Entrar</button>${lerr?`<div class="err">${esc(lerr)}</div>`:""}</div><button class="newac" data-a="goup"><b>Primeira vez aqui? Criar minha conta →</b>É rapidinho: apelido e senha.</button><button class="tventry" data-a="tvopen">📺 Modo grupo na TV</button>`;
+onAuthStateChanged(auth,async u=>{AUTHRDY=true;if(u&&SIGNUP)return;
 if(!u||u.isAnonymous){if(u)signOut(auth);ME="";S={f:[],p:{},k:{},t:0};R=[];if(unsub){unsub();unsub=null}render();return}
 ME=u.uid;let rem=null;
 try{const v=(await get(ref(db,"users/"+ME+"/tracker"))).val();if(v&&v.j)rem=JSON.parse(v.j)}catch(e){}
 const loc=ld(KEY+"-"+ME),leg=(rem||loc)?null:ld(KEY);
-S=Object.assign({k:{},f:[],p:{},rd:{},qa:{},qs:{},ab:{},t:0},[rem,loc,leg].filter(Boolean).sort((a,b)=>(b.t||0)-(a.t||0))[0]||{});
+S=Object.assign({k:{},f:[],p:{},rd:{},qa:{},qs:{},ab:{},cr:{},t:0},[rem,loc,leg].filter(Boolean).sort((a,b)=>(b.t||0)-(a.t||0))[0]||{});
 if(!S.nick)S.nick=u.displayName||(u.email||"").split("@")[0];
 save();render();
 if(unsub)unsub();
@@ -687,27 +708,41 @@ return`<div class="cd"><b>Causa dominante</b><div class="big">${dom?esc(dom[0]+"
 <h2>Por causa</h2><div class="cd">${bars(cs,n)}</div><h2>Por matéria</h2><div class="cd">${ms.length?bars(ms,n):'<span class="mu">Sem dados</span>'}</div>
 <h2>Assuntos mais errados</h2><div class="cd">${top.length?bars(top,top[0][1]):'<span class="mu">Sem dados</span>'}<div class="mu">Dois ou mais no mesmo assunto = faça 5 questões novas dele.</div></div>
 <h2>Placar diário</h2><div class="cd"><div class="mu">Meta dos aprovados de 2026: 77 de 85 (cerca de 91%).</div><div class="sc"><table><tr><th>Dia</th><th>Questões</th><th>Acertos</th><th>%</th><th>Horas</th></tr>${rows}<tr><th>Total</th><th>${q}</th><th>${a}</th><th>${q?Math.round(100*a/q)+"%":"-"}</th><th>${hh}</th></tr></table></div></div>`}
-function vRank(){const m=stats(),l=R.filter(r=>r.id!==ME&&r.n&&r.v===4).concat([Object.assign({id:ME},m)]).sort((a,b)=>P(b)-P(a)),mx=Math.max(1,...l.map(P)),md=["🥇","🥈","🥉"];
-let h=nickCard()+`<div class="cd"><b>Pontos = acertos + 10 por tarefa do plano + 3 por ficha resolvida + 2 por revisão feita no dia certo + 1 a cada 4 seções de obra lidas + 1 por questão de obra acertada na 1ª tentativa</b><div class="mu">Questões e acertos são digitados por cada um. Vale a honestidade: quem engana só se atrapalha.</div></div>`;
-h+=l.map((r,i)=>{const nm=r.id===ME?"Você":(r.n||"Amigo "+(i+1));return`<div class="cd ${r.id===ME?"me":""}"><div class="row"><b>${md[i]||i+1+"º"} ${esc(nm)}</b><span class="big">${P(r)}</span></div><div class="bar"><i style="width:${100*P(r)/mx}%"></i></div>
-<div class="mu" style="margin-top:6px">${r.a||0} acertos em ${r.q||0} questões · ${r.k||0} tarefas · ${r.s||0} fichas resolvidas · ${r.rv||0} revisões em dia · ${r.rl||0} seções lidas · ${r.qo||0} questões de obras · ${r.h||0}h</div></div>`}).join("");
-return h+(l.length<4?`<div class="mu">Faltam ${4-l.length} do grupo: cada amigo aparece depois de abrir o link uma vez.</div>`:"")}
+function vRank(){const m=stats(),l=R.filter(r=>r.id!==ME&&r.n&&r.v>=4).concat([Object.assign({id:ME},m)]).sort((a,b)=>P(b)-P(a)),mx=Math.max(1,...l.map(P)),md=["🥇","🥈","🥉"],my=P(m),pt=pat(my),bk=PBK(m);
+let h=nickCard()+`<div class="cd"><div class="pat"><div class="pe">${pt.c[2]}</div><div style="flex:1;min-width:200px"><div class="mu">Sua patente</div><div class="pn">${esc(pt.c[1])}</div><div class="mu">${esc(pt.c[3])}</div></div><div class="big">${my} pts</div></div>`
++(pt.n?`${pb((my-pt.c[0])/(pt.n[0]-pt.c[0]))}<div class="mu">Faltam <b>${pt.n[0]-my} pts</b> para ${pt.n[2]} ${esc(pt.n[1])}</div>`:`${pb(1)}<div class="mu">Patente máxima. Respeita o dono!</div>`)+`</div>`;
+h+=`<h2>Ranking do grupo</h2>`+l.map((r,i)=>{const nm=r.id===ME?"Você":(r.n||"Amigo "+(i+1));return`<div class="cd ${r.id===ME?"me":""}"><div class="row"><b>${md[i]||i+1+"º"} ${esc(nm)} ${ptag(P(r))}</b><span class="big">${P(r)}</span></div><div class="bar"><i style="width:${100*P(r)/mx}%"></i></div>
+<div class="mu" style="margin-top:6px">${r.a||0} acertos em ${r.q||0} questões · ${r.k||0} tarefas · ${r.s||0} fichas resolvidas · ${r.rv||0} revisões em dia · ${r.rl||0} seções de obras · ${r.qo||0} questões de obras · ${r.co||0} questões de conteúdo · ${r.h||0}h${r.v>=5?"":" · <i>pontos no sistema antigo até abrir a versão nova</i>"}</div></div>`}).join("")
++(l.length<4?`<div class="mu">Faltam ${4-l.length} do grupo: cada amigo aparece depois de abrir o link uma vez.</div>`:"");
+h+=`<h2>De onde vêm seus pontos</h2><div class="cd sc"><table class="tb"><tr><th>Fonte</th><th>Regra</th><th>Seus pts</th></tr>${bk.map(b=>`<tr><td><b>${b[0]} ${b[1]}</b></td><td>${b[2]}</td><td><b>${b[3]}</b></td></tr>`).join("")}<tr><td><b>Total</b></td><td></td><td><b>${my}</b></td></tr></table><div class="mu" style="margin-top:8px">O sistema premia acerto e regularidade, não só volume: tarefa de peso alto vale mais, dia com boa precisão rende bônus e questão só pontua na 1ª tentativa. Questões e acertos do placar são digitados por cada um. Vale a honestidade: quem engana só se atrapalha.</div></div>`;
+h+=`<h2>Patentes</h2><div class="cd">${PAT.map((x,j)=>`<div class="pl ${j===pt.i?"on":j>pt.i?"lk2":""}"><span>${x[2]} <b>${esc(x[1])}</b> <span class="mu">· ${esc(x[3])}</span></span><span>${x[0]} pts</span></div>`).join("")}</div>`;
+return h}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=b.dataset.i,f=S.f.find(x=>x.id===i);
-if(a==="tab"){tab=i;ob="";pend=null;nav=false;scrollTo(0,0)}
+if(a==="tab"){tab=i;ob="";cl="";pend=null;nav=false;scrollTo(0,0)}
 else if(a.startsWith("tv")){if(a==="tvopen"){TV=true;if(location.hash!=="#tv")location.hash="tv";render();const f=$("#v .tvbt button");if(f)f.focus()}else tvAct(a,i);return}
 else if(a==="menu"){nav=!nav}
 else if(a==="theme"){TH=TH==="dark"?"light":"dark";document.documentElement.dataset.theme=TH;try{localStorage.setItem("atc-theme",TH)}catch(e){}}
 else if(a==="ob"){ob=i;scrollTo(0,0)}
+else if(a==="cl"){cl=i;scrollTo(0,0)}
+else if(a==="cr"){(S.cr=S.cr||{})[i]=b.checked;save();prg();return}
 else if(a==="obs"){ob="";scrollTo(0,0)}
 else if(a==="rd"){S.rd[i]=b.checked;save();prg();return}
 else if(a==="ab"){S.ab[i]=b.checked;save();prg();return}
 else if(a==="rdall"){const o2=OBJ(i);o2.s.forEach((s,k)=>{if(!OPT(s))S.rd[o2.id+"~"+k]=true});save()}
 else if(a==="qa"){const[o,jj]=i.split(":"),o2=OBJ(o),v=+b.dataset.v;if(S.qs[i]===undefined){if(S.qa[i]===undefined)S.qa[i]=opts(o2,+jj)[v].ok?1:0;S.qs[i]=v;save()}const e=document.querySelector('[data-qid="'+i+'"]');if(e)e.outerHTML=qcard(o2,+jj);prg();return}
 else if(a==="qr"){const[o,jj]=i.split(":"),o2=OBJ(o);delete S.qs[i];save();const e=document.querySelector('[data-qid="'+i+'"]');if(e)e.outerHTML=qcard(o2,+jj);return}
-else if(a==="in"||a==="up"){const n=$("#lu").value.trim(),p=$("#lp").value,em=mail(n);
-if(!n||em.startsWith("@")||p.length<6){lerr="Digite um apelido (letras ou números) e uma senha de 6+ caracteres.";render();return}
-lerr="";(a==="in"?signInWithEmailAndPassword(auth,em,p):createUserWithEmailAndPassword(auth,em,p).then(c=>updateProfile(c.user,{displayName:n.split("@")[0].slice(0,20)}).then(()=>{S.nick=n.split("@")[0].slice(0,20);save();render()}))).catch(x=>{lerr=x.code==="auth/email-already-in-use"?"Esse apelido já existe. Use Entrar.":["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(x.code)?"Apelido ou senha incorretos.":"Não foi possível entrar ("+x.code+")";render()});return}
-else if(a==="out"){signOut(auth);return}
+else if(a==="goup"||a==="goin"){AM=a==="goup"?"up":"in";lerr="";lmsg="";const x=$("#lu")||$("#su");if(x&&x.value.trim())LU=x.value.trim();scrollTo(0,0)}
+else if(a==="in"){const n=$("#lu").value.trim(),p=$("#lp").value,em=mail(n);LU=n;
+if(!n||em.startsWith("@")||p.length<6){lerr="Digite seu apelido e sua senha (6+ caracteres).";lmsg="";render();return}
+lerr="";lmsg="";signInWithEmailAndPassword(auth,em,p).catch(x=>{lerr=["auth/invalid-credential","auth/wrong-password","auth/user-not-found","auth/invalid-login-credentials"].includes(x.code)?"Apelido ou senha incorretos. Ainda não tem conta? Toque em “Criar minha conta”.":"Não foi possível entrar ("+x.code+")";render()});return}
+else if(a==="up"){const n=$("#su").value.trim(),p=$("#sp").value,p2=$("#sp2").value,em=mail(n);LU=n;
+if(!n||em.startsWith("@")){lerr="Escolha um apelido com letras ou números.";render();return}
+if(p.length<6){lerr="A senha precisa de 6 ou mais caracteres.";render();return}
+if(p!==p2){lerr="As duas senhas não são iguais.";render();return}
+const nk=n.split("@")[0].slice(0,20);lerr="";SIGNUP=true;b.disabled=true;b.textContent="Criando…";
+createUserWithEmailAndPassword(auth,em,p).then(c=>updateProfile(c.user,{displayName:nk}).catch(()=>{})).then(()=>signOut(auth)).then(()=>{SIGNUP=false;AM="in";LU=n;lmsg="Conta criada! Agora entre com o apelido “"+nk+"” e a senha que você escolheu.";render();const x=$("#lp");if(x)x.focus()})
+.catch(x=>{SIGNUP=false;lerr=x.code==="auth/email-already-in-use"?"Esse apelido já existe. Escolha outro ou volte e toque em Entrar.":x.code==="auth/weak-password"?"Senha fraca: use 6 ou mais caracteres.":"Não foi possível criar a conta ("+x.code+")";if(auth.currentUser)signOut(auth);render()});return}
+else if(a==="out"){AM="in";lmsg="";lerr="";signOut(auth);return}
 else if(a==="nick"){S.nick=$("#nk").value.trim().slice(0,20);save()}
 else if(a==="ck"){S.k[i]=b.checked;save()}
 else if(a==="hit"&&f){rvOk(f);f.a++;f.u=today();save()}
@@ -731,10 +766,279 @@ else if(k==="tb")h+=`<div class="sc"><table class="tb">${v.map((r,i)=>"<tr>"+r.m
 else if(k==="q")h+=`<blockquote class="qt">${esc(v).replace(/ \/ /g,"<br>")}</blockquote>`;
 else h+=`<p>${esc(v)}</p>`}return h+(ul?"</ul>":"")}
 const ALLO=[INI].concat(OBS,[GER]);
-const OBJ=id=>ALLO.find(o=>o.id===id);
-const P=r=>(r.a||0)+10*(r.k||0)+3*(r.s||0)+2*(r.rv||0)+Math.floor((r.rl||0)/4)+(r.qo||0);
+const OBJ=id=>ALLO.find(o=>o.id===id)||CT.find(o=>o.id===id);
+/* ===== CONTEÚDO · SINTAXE (v16) ===== */
+const CT_ETAPAS=[["Etapa 1 · A base",[1,2]],["Etapa 2 · O período",[3]],["Etapa 3 · As subordinadas",[4,5,6,7]],["Etapa 4 · Amarrar e aplicar",[8,9,10]],["Fechamento",[11]]];
+const CT=[
+{id:"sx1",n:1,t:"Os termos da oração",obj:"Reconhecer a função de cada termo. Tudo o que vem depois depende disto.",pre:"Nenhum: é a base de tudo.",
+s:[["Oração e os quatro grupos de termos",`<p>Oração é o enunciado organizado em torno de <b>um verbo</b> (ou locução verbal). Contou os verbos, contou as orações.</p>
+<div class="sc"><table class="tb"><tr><th>Grupo</th><th>Termo</th><th>O que é</th><th>Teste rápido</th></tr>
+<tr><td><b>Essenciais</b></td><td>Sujeito</td><td>De quem se fala; concorda com o verbo</td><td>Mude o número do verbo: o termo que acompanha é o sujeito</td></tr>
+<tr><td></td><td>Predicado</td><td>O que se diz do sujeito</td><td>Tudo o que não é sujeito nem vocativo</td></tr>
+<tr><td><b>Integrantes</b> (completam)</td><td>Objeto direto</td><td>Completa o verbo sem preposição obrigatória</td><td>Vira o/a/os/as: “vi o filme” → vi-o</td></tr>
+<tr><td></td><td>Objeto indireto</td><td>Completa o verbo com preposição exigida pelo <b>verbo</b></td><td>Vira “lhe” (pessoa) ou “a ele/disso”</td></tr>
+<tr><td></td><td>Complemento nominal</td><td>Completa um <b>nome</b> (substantivo abstrato, adjetivo, advérbio), sempre com preposição</td><td>Sem ele o nome fica incompleto: “medo <b>de altura</b>”</td></tr>
+<tr><td></td><td>Agente da passiva</td><td>Quem pratica a ação na voz passiva</td><td>por/pelo + quem faz: “foi publicado <b>pela revista</b>”</td></tr>
+<tr><td></td><td>Predicativo</td><td>Característica atribuída ao sujeito ou ao objeto</td><td>Depois de verbo de ligação (ser, estar, parecer, ficar, continuar) ou de verbos como considerar, julgar, eleger</td></tr>
+<tr><td><b>Acessórios</b></td><td>Adjunto adnominal</td><td>Caracteriza um substantivo</td><td>Artigo, adjetivo, pronome, numeral, locução adjetiva</td></tr>
+<tr><td></td><td>Adjunto adverbial</td><td>Circunstância do verbo</td><td>Responde quando? onde? como? por quê?</td></tr>
+<tr><td></td><td>Aposto</td><td>Explica ou resume um termo</td><td>Entre vírgulas ou após dois-pontos</td></tr>
+<tr><td><b>Fora da estrutura</b></td><td>Vocativo</td><td>Chamamento</td><td>Sai da frase sem afetar nada: “<b>Di</b>, vai para a escola!”</td></tr></table></div>`],
+["Casos que derrubam na prova",`<ul><li><b>Sujeito posposto:</b> “Chegaram <b>os resultados</b>.” Ponha o verbo no singular: “Chegou o resultado”. Quem mudou junto é o sujeito.</li>
+<li><b>Predicativo do objeto:</b> “Considero <b>a prova</b> difícil.” Teste: troque o objeto por pronome. Se o adjetivo sobra fora (“considero-<b>a</b> difícil”), é predicativo do objeto. Se vai junto (“comprei o carro novo” → comprei-<b>o</b>), é adjunto adnominal.</li>
+<li><b>Voz passiva:</b> o sujeito sofre a ação (sujeito paciente) e quem pratica é o agente da passiva. “O estudo foi publicado pela revista” = “A revista publicou o estudo”.</li>
+<li><b>Complemento nominal × adjunto adnominal:</b> “a leitura <b>do livro</b>” é CN, porque o livro é lido (sentido passivo). “A capa <b>do livro</b>” é AA, porque o livro possui a capa. Se o termo é <b>paciente</b> da ação do nome, é CN. Se é dono ou agente, é AA.</li></ul>`]],
+d:"Sujeito se acha pelo verbo, não pela posição. Mude o número do verbo e veja quem “obedece”.",
+a:"A UNEB adora sujeito posposto e a dupla complemento nominal × adjunto adnominal. Sempre pergunte se o termo sofre a ação do nome (CN) ou se possui/pratica (AA).",
+c:"Guarde a função de cada termo. No Nível 4, cada oração substantiva herda exatamente uma dessas funções.",
+q:[["No período “Chegaram ao laboratório [os resultados do exame]”, o termo destacado exerce a função de","sujeito, posposto ao verbo.",["objeto direto do verbo “chegar”.","adjunto adverbial de lugar.","complemento nominal de “laboratório”.","predicativo do sujeito."],"Passe o verbo para o singular: “Chegou ao laboratório o resultado”. O termo que acompanhou a mudança é o sujeito, apenas posposto."],
+["Considere:\nI. “A leitura [do laudo] tranquilizou a família.”\nII. “O papel [do laudo] estava amassado.”\nSobre os termos destacados, é correto afirmar:","Em I, é complemento nominal, pois o laudo é lido; em II, é adjunto adnominal, pois indica posse.",["Nos dois casos é adjunto adnominal, pois ambos acompanham substantivos.","Nos dois casos é complemento nominal, pois ambos são introduzidos por preposição.","Em I, é adjunto adnominal; em II, complemento nominal.","Em I, é objeto indireto; em II, adjunto adnominal."],"Leitura é nome de ação e o laudo sofre essa ação (sentido passivo): complemento nominal. Papel não é ação; o laudo “possui” o papel: adjunto adnominal."],
+["Em “Os médicos consideraram o caso [grave]”, o termo destacado é","predicativo do objeto.",["adjunto adnominal de “caso”.","predicativo do sujeito.","complemento nominal de “caso”.","adjunto adverbial de modo."],"Troque o objeto por pronome: “consideraram-no grave”. O adjetivo ficou de fora do pronome, então é predicativo do objeto, e não adjunto adnominal."],
+["No período “O estudo foi publicado pela revista em 2019”, assinale a análise correta.","“pela revista” é agente da passiva, e “O estudo” é sujeito paciente.",["“pela revista” é adjunto adverbial de lugar.","“em 2019” é complemento nominal de “publicado”.","“O estudo” é objeto direto de “publicar”.","“foi” é verbo de ligação, e “publicado”, predicativo do sujeito."],"Voz passiva analítica (ser + particípio). Na ativa: “A revista publicou o estudo”. Quem pratica a ação é o agente da passiva; quem sofre é o sujeito paciente."],
+["Compare:\nI. “Salvador, [a primeira capital do Brasil], recebe milhares de candidatos.”\nII. “[Salvador], receba bem os candidatos!”\nÉ correto afirmar que o termo destacado é","aposto em I e vocativo em II.",["vocativo em I e em II.","vocativo em I e sujeito em II.","aposto em I e sujeito em II.","sujeito em I e aposto em II."],"Em I, o termo explica “Salvador” (aposto). Em II, Salvador é chamado (vocativo); o sujeito de “receba” é “você”, implícito."]]},
+
+{id:"sx2",n:2,t:"A ponte: de termo a oração",obj:"Entender que oração subordinada é um termo que virou oração.",pre:"Nível 1 (funções dos termos).",
+s:[["A ideia-mestra",`<p>Todo termo que é <b>substantivo, adjetivo ou advérbio</b> pode ser “expandido” em oração. A classe da oração é a classe do termo que ela substitui.</p>
+<div class="sc"><table class="tb"><tr><th>Termo simples</th><th>Vira oração…</th><th>Classificação</th><th>Conectivo típico</th></tr>
+<tr><td>“Desejo <b>sua aprovação</b>” (OD, substantivo)</td><td>“Desejo <b>que você seja aprovado</b>”</td><td><b>Substantiva</b> objetiva direta</td><td>conjunção integrante que, se</td></tr>
+<tr><td>“Aluno <b>dedicado</b> passa” (adjunto adnominal, adjetivo)</td><td>“Aluno <b>que se dedica</b> passa”</td><td><b>Adjetiva</b></td><td>pronome relativo que, o qual, onde, cujo</td></tr>
+<tr><td>“<b>Na chuva</b>, saí” (adjunto adverbial)</td><td>“<b>Quando choveu</b>, saí”</td><td><b>Adverbial</b> temporal</td><td>conjunção adverbial quando, porque, embora…</td></tr></table></div>`],
+["Regra de ouro: troque a oração por uma palavra",`<ul><li>Coube <b>“isso”</b> → substantiva.</li><li>Coube um <b>adjetivo</b> junto de um nome → adjetiva.</li><li>Coube uma <b>circunstância</b> (então, por isso, apesar disso, assim) → adverbial.</li></ul>
+<p>O teste funciona nos dois sentidos: dá para “encolher” a oração em termo ou “esticar” o termo em oração. A UNEB cobra os dois em questões de reescrita.</p>`]],
+d:"Substantiva = isso. Adjetiva = qualidade de um nome. Adverbial = circunstância (quando, como, por quê, apesar de quê).",
+a:"Questões de reescrita pedem que você transforme termo em oração (ou o contrário) mantendo o sentido. Confira se a nova estrutura exerce a mesma função.",
+c:"Os níveis 4, 5 e 6 são só esta tabela em detalhe: substantivas, adjetivas e adverbiais.",
+q:[["Em “É necessário [que o paciente repouse]”, a oração destacada equivale a um termo de natureza","substantiva, pois pode ser substituída por “isso”: isso é necessário.",["adjetiva, pois caracteriza o substantivo “paciente”.","adverbial, pois indica a finalidade do repouso.","coordenada, pois é sintaticamente independente.","adjetiva, pois é introduzida por pronome relativo."],"“Isso é necessário” funciona: a oração ocupa o lugar de um substantivo (aqui, o sujeito). O “que” é conjunção integrante."],
+["“Pacientes [que fumam] têm mais risco de infarto.” A oração destacada pode ser condensada, sem prejuízo essencial do sentido, em","“Pacientes fumantes têm mais risco”, o que revela seu valor adjetivo.",["“Isso tem mais risco”, o que revela seu valor substantivo.","“Pacientes, por isso, têm mais risco”, o que revela seu valor causal.","“Pacientes e fumantes têm mais risco”, o que revela coordenação aditiva.","“Pacientes têm, fumando, mais risco”, o que revela uma oração principal."],"A oração caracteriza “pacientes”, como faria o adjetivo “fumantes”. É uma oração adjetiva restritiva."],
+["Em “[Quando a vacina chegou], a cidade comemorou”, a oração destacada corresponde a um","adjunto adverbial de tempo expandido em oração (= na chegada da vacina).",["sujeito de “comemorou”.","objeto direto de “comemorou”.","adjunto adnominal de “cidade”.","aposto de “a cidade”."],"“Na chegada da vacina, a cidade comemorou”: a oração indica circunstância de tempo, como um adjunto adverbial."],
+["Transformando em oração o termo destacado em “Desejamos [a sua recuperação]”, obtém-se corretamente","“Desejamos que você se recupere”, oração substantiva objetiva direta.",["“Desejamos, quando você se recuperar”, oração adverbial temporal.","“Desejamos a recuperação que você teve”, oração adjetiva restritiva.","“Desejamos e você se recupera”, oração coordenada aditiva.","“Desejamos você, que se recupera”, oração adjetiva explicativa."],"O termo é objeto direto (substantivo). Expandido, vira substantiva objetiva direta com conjunção integrante: desejamos isso."],
+["Assinale a alternativa em que a oração destacada tem valor ADJETIVO.","“O hospital [onde nasci] foi reformado.”",["“Espero [que o hospital seja reformado].”","“Saímos [quando o hospital fechou].”","“É provável [que o hospital feche].”","“[Como o hospital fechou], saímos.”"],"“Onde nasci” caracteriza “hospital” (= o hospital natal). As demais são substantivas (espero isso; isso é provável) ou adverbiais (tempo, causa)."]]},
+
+{id:"sx3",n:3,t:"Coordenação × subordinação",obj:"Saber se as orações estão lado a lado ou se uma é termo da outra.",pre:"Nível 2 (oração como termo).",
+s:[["As duas relações",`<p><b>Período simples</b> = 1 oração (oração absoluta). <b>Período composto</b> = 2 ou mais orações.</p>
+<div class="sc"><table class="tb"><tr><th></th><th>Coordenação</th><th>Subordinação</th></tr>
+<tr><td><b>Relação</b></td><td>Orações <b>independentes</b> sintaticamente, lado a lado</td><td>Uma oração é <b>termo</b> da outra (a principal)</td></tr>
+<tr><td><b>Teste</b></td><td>Cada uma se sustenta sozinha</td><td>A subordinada exerce função (sujeito, objeto, adjunto…) dentro da principal</td></tr>
+<tr><td><b>Tipos</b></td><td>Assindética (sem conectivo) e sindéticas: <b>aditiva</b> (e, nem, não só… mas também), <b>adversativa</b> (mas, porém, contudo), <b>alternativa</b> (ou… ou, ora… ora), <b>conclusiva</b> (logo, portanto, pois depois do verbo), <b>explicativa</b> (pois antes do verbo, que = porque, porquanto)</td><td>Substantivas, adjetivas e adverbiais (níveis 4 a 6)</td></tr></table></div>
+<p><b>Período misto</b> tem as duas relações ao mesmo tempo. A UNEB cobra muito: “período composto por coordenação e subordinação”.</p>`],
+["Distinções finas",`<ul><li><b>“Não apenas… como também”</b> e “não só… mas também” são <b>aditivas</b>, não comparativas.</li>
+<li><b>Explicativa (coordenada) × causal (subordinada):</b> a explicativa justifica uma <b>opinião ou ordem</b> (“Volte, <b>que</b> está tarde”). A causal dá a <b>causa de um fato</b> (“Molhou-se <b>porque</b> choveu”). Na prova, decida pelo sentido do texto.</li>
+<li><b>“Pois” muda de valor pela posição:</b> antes do verbo é explicativo (“Estude, <b>pois</b> a prova é domingo”); depois do verbo, entre vírgulas, é conclusivo (“A prova é domingo; estude, <b>pois</b>, hoje”).</li>
+<li><b>Adversativa × concessiva:</b> mesmo sentido de oposição, sintaxe diferente. “Estudou, <b>mas</b> não passou” (coordenada) = “<b>Embora</b> tenha estudado, não passou” (subordinada). Ao trocar uma pela outra, ajuste o modo verbal.</li></ul>`]],
+d:"Conte os verbos, ache os conectivos. Conectivo coordenativo liga iguais; subordinativo pendura uma oração na outra.",
+a:"Reescritas trocando “mas” por “embora” (e vice-versa) são clássicas. A troca é válida se o verbo for ajustado ao subjuntivo e o sentido de oposição se mantiver.",
+c:"Daqui em diante, tudo é subordinação: cada tipo tem um nível próprio (4, 5 e 6).",
+q:[["“[Não apenas] os médicos, [como também] os enfermeiros aderiram à greve.” A estrutura destacada estabelece relação de","adição.",["comparação.","oposição.","conclusão.","alternância."],"“Não apenas… como também” soma elementos: é correlação aditiva, não comparação, apesar do “como”."],
+["Assinale a alternativa em que o conectivo introduz oração coordenada EXPLICATIVA.","“Leve o guarda-chuva, que vai chover.”",["“A rua alagou porque choveu muito.”","“Choveu tanto que a rua alagou.”","“Embora chovesse, saímos.”","“Como choveu, a rua alagou.”"],"Depois de uma ordem (leve), o “que” justifica o pedido: explicativa (= pois). “Porque choveu” e “como choveu” dão a causa de um fato (subordinadas causais)."],
+["“O pesquisador repetiu o teste, mas os resultados que obteve não confirmaram a hipótese.” Esse período é composto por","coordenação e subordinação, pois há uma oração adversativa e uma oração adjetiva.",["coordenação apenas, pois as orações são ligadas por “mas”.","subordinação apenas, pois há uma oração principal.","subordinação, com uma oração substantiva e uma adverbial.","uma única oração, pois há um só sujeito."],"Três verbos (repetiu, obteve, confirmaram). “mas…” é coordenada adversativa; “que obteve” caracteriza “resultados” (adjetiva). Logo, período misto."],
+["Em “O exame é amanhã; devemos, [pois], revisar hoje”, o conectivo destacado pode ser substituído, sem alteração de sentido, por","portanto.",["porque.","porém.","embora.","contanto que."],"“Pois” posposto ao verbo e entre vírgulas é conclusivo (= portanto, logo)."],
+["“O candidato estudou muito, mas não foi aprovado.” Mantém-se o sentido e a correção na reescrita:","“Embora tenha estudado muito, o candidato não foi aprovado.”",["“Porque estudou muito, o candidato não foi aprovado.”","“O candidato estudou muito, portanto não foi aprovado.”","“Se estudasse muito, o candidato não seria aprovado.”","“O candidato estudou tanto que não foi aprovado.”"],"A adversativa “mas” equivale à concessiva “embora”, com o verbo no subjuntivo. As outras mudam a relação para causa, conclusão, condição ou consequência."]]},
+
+{id:"sx4",n:4,t:"Orações substantivas",obj:"Classificar as 6 substantivas pela função do “isso”.",pre:"Níveis 1 e 2 (funções e teste do “isso”).",
+s:[["O teste único",`<p>Fazem papel de <b>substantivo</b>. Conectivo: conjunção integrante <b>que</b> ou <b>se</b> (e quem, como, quando, onde, por que nas interrogativas indiretas). O “que” integrante abre <b>todas as 6</b>, não só a apositiva.</p>
+<p><b>Troque a oração por “isso”</b> e pergunte qual função o “isso” tem na principal (Nível 1).</p>
+<div class="sc"><table class="tb"><tr><th>Tipo</th><th>Função</th><th>Exemplo</th><th>Pista</th></tr>
+<tr><td>Subjetiva</td><td>Sujeito</td><td>“É importante <b>que você estude</b>.” → isso é importante</td><td>é + adjetivo/substantivo, parece, convém, acontece; passiva com se (sabe-se que). Principal na 3ª pessoa do singular</td></tr>
+<tr><td>Objetiva direta</td><td>Objeto direto</td><td>“Duvidavam <b>que alguém pudesse…</b>” → duvidavam disso</td><td>Depois de verbo transitivo direto. A mais comum</td></tr>
+<tr><td>Objetiva indireta</td><td>Objeto indireto</td><td>“Lembrou-se <b>de que tinha prova</b>.”</td><td>Preposição exigida pelo <b>verbo</b></td></tr>
+<tr><td>Completiva nominal</td><td>Complemento nominal</td><td>“Tenho certeza <b>de que vou passar</b>.”</td><td>Preposição exigida por um <b>nome</b></td></tr>
+<tr><td>Predicativa</td><td>Predicativo do sujeito</td><td>“O problema é <b>que ninguém estudou</b>.”</td><td>Depois de verbo de ligação, com sujeito já expresso antes</td></tr>
+<tr><td>Apositiva</td><td>Aposto</td><td>“Só quero uma coisa: <b>que você passe</b>.”</td><td>Após dois-pontos ou vírgula, explicando um nome</td></tr></table></div>`],
+["Pares que confundem",`<ul><li><b>Subjetiva × predicativa:</b> “<b>é</b> bom que” (nada antes do “é” → subjetiva) × “o problema <b>é</b> que” (sujeito antes → predicativa).</li>
+<li><b>Objetiva indireta × completiva nominal:</b> quem pede a preposição? Verbo → OI. Nome → CN.</li>
+<li><b>Passiva sintética engana:</b> em “Sabe-se que…”, “Espera-se que…”, a oração é <b>subjetiva</b>, não objetiva direta. O “se” é partícula apassivadora: “Que… é sabido”.</li>
+<li><b>“Se” integrante × “se” condicional:</b> “Não sei <b>se</b> ele vem” (não sei isso → substantiva) × “<b>Se</b> ele vier, saio” (condição → adverbial).</li>
+<li>A preposição antes do “que” pode sumir na fala (“tenho certeza que”); na análise, considere-a.</li></ul>`]],
+d:"Isso! Troque a oração por “isso” e analise o “isso” como no Nível 1. A função do “isso” é o nome da oração.",
+a:"A pegadinha favorita é a passiva sintética: “Sabe-se que…”, “Verificou-se que…”. Parece objetiva direta, mas é subjetiva.",
+c:"A conjunção integrante não tem função sintática. No próximo nível aparece o pronome relativo, que tem. Essa é a diferença que decide o Nível 8.",
+q:[["“É fundamental [que os hospitais ampliem a testagem].” A oração destacada classifica-se como subordinada substantiva","subjetiva.",["objetiva direta.","predicativa.","completiva nominal.","apositiva."],"“Isso é fundamental”: o “isso” é sujeito. Pista típica: é + adjetivo, sem sujeito antes do verbo de ligação."],
+["“A verdade é [que ninguém previu a epidemia].” A oração destacada classifica-se como subordinada substantiva","predicativa.",["subjetiva.","objetiva direta.","apositiva.","completiva nominal."],"O sujeito já está expresso antes do verbo de ligação (“A verdade”). A oração é o que se diz dele: predicativa."],
+["Considere:\nI. “Os pesquisadores se convenceram [de que a hipótese era falsa].”\nII. “Os pesquisadores tinham a convicção [de que a hipótese era falsa].”\nAs orações destacadas são, respectivamente,","objetiva indireta e completiva nominal.",["completiva nominal e objetiva indireta.","objetiva indireta nos dois casos.","completiva nominal nos dois casos.","objetiva direta e apositiva."],"Em I, a preposição é pedida pelo verbo “convencer-se (de)”. Em II, pelo nome “convicção (de)”."],
+["“Sabe-se [que o sono consolida a memória].” A oração destacada é subordinada substantiva","subjetiva, pois funciona como sujeito de “sabe-se”.",["objetiva direta, pois completa o verbo transitivo “saber”.","objetiva indireta, pois há preposição implícita.","predicativa, pois se liga a um verbo de ligação.","apositiva, pois explica o verbo “saber”."],"Passiva sintética: “Que o sono consolida a memória é sabido”. A oração é o sujeito paciente. Se fosse “Eu sei que…”, aí sim seria objetiva direta."],
+["“Os médicos ainda não sabem [se o tratamento funcionará].” A oração destacada","é substantiva objetiva direta, introduzida pela conjunção integrante “se”.",["é adverbial condicional, pois “se” indica condição.","é adverbial causal, pois explica a dúvida dos médicos.","é adjetiva, pois caracteriza “médicos”.","é coordenada alternativa."],"“Não sabem isso”: o “se” aqui é integrante (interrogativa indireta), não condicional."]]},
+
+{id:"sx5",n:5,t:"Orações adjetivas e o pronome relativo",obj:"Distinguir restritiva × explicativa e achar a função do relativo.",pre:"Níveis 1 e 4 (funções; integrante sem função).",
+s:[["O pronome relativo",`<p>Fazem papel de <b>adjetivo</b> (adjunto adnominal) de um nome anterior, o <b>antecedente</b>. Conectivo: <b>pronome relativo</b> (que, o qual, quem, cujo, onde, quanto, como).</p>
+<p><b>Teste:</b> troque “que” por <b>o qual / a qual / os quais / as quais</b>. Se couber, é relativo.</p>`],
+["Restritiva × explicativa: a vírgula decide o sentido",`<div class="sc"><table class="tb"><tr><th>Tipo</th><th>Pontuação</th><th>Sentido</th><th>Exemplo</th></tr>
+<tr><td>Restritiva</td><td><b>Sem</b> vírgula</td><td>Limita: só uma parte do grupo</td><td>“Os alunos <b>que estudaram</b> passaram.” (só esses)</td></tr>
+<tr><td>Explicativa</td><td><b>Com</b> vírgula</td><td>Generaliza: vale para todo o grupo</td><td>“Os alunos, <b>que estudaram</b>, passaram.” (todos estudaram)</td></tr></table></div>`],
+["O relativo tem função sintática",`<p>A conjunção integrante não tem. Para achar a função, troque o relativo pelo antecedente e analise a adjetiva sozinha.</p>
+<ul><li>“o filme <b>que</b> vi” → vi o filme → <b>objeto direto</b></li><li>“o homem <b>que</b> chegou” → o homem chegou → <b>sujeito</b></li>
+<li>“a cidade <b>em que</b> vivem” → vivem na cidade → <b>adjunto adverbial</b> de lugar</li>
+<li>“o livro <b>de que</b> gosto” → gosto do livro → <b>objeto indireto</b> (a preposição vem da regência do verbo da adjetiva)</li>
+<li>“o autor <b>cujo</b> livro li” → cujo = do qual, sempre <b>adjunto adnominal</b>; concorda com o termo seguinte e nunca leva artigo depois (“cujo o” é erro)</li>
+<li><b>Onde</b> só para lugar físico (“a cidade onde vivem”). Para tempo ou situação, use “em que”.</li></ul>`]],
+d:"Relativo = “o qual”. Para a função: substitua o relativo pelo antecedente e leia a oração adjetiva como frase independente.",
+a:"A UNEB pergunta o que muda ao colocar ou tirar vírgulas na adjetiva. Resposta: muda o <b>sentido</b> (parte × todo), não só a correção.",
+c:"A preposição antes do relativo vem da regência (Nível 1). A vírgula da explicativa reaparece no Nível 9.",
+q:[["Considere:\nI. “Os candidatos que fizeram o simulado tiveram melhor desempenho.”\nII. “Os candidatos, que fizeram o simulado, tiveram melhor desempenho.”\nÉ correto afirmar:","Em I, apenas parte dos candidatos fez o simulado; em II, todos o fizeram.",["As frases têm o mesmo sentido, pois a vírgula é facultativa.","Em I, todos fizeram o simulado; em II, apenas parte.","Em II, a oração entre vírgulas é substantiva apositiva.","A frase I está incorreta, pois a oração adjetiva exige vírgulas."],"Sem vírgula, a adjetiva é restritiva (só os que fizeram). Com vírgulas, é explicativa (todos fizeram). A pontuação muda o sentido."],
+["“O livro [de que] precisamos esgotou.” O pronome relativo exerce a função de","objeto indireto.",["sujeito.","objeto direto.","adjunto adverbial.","complemento nominal."],"Troque pelo antecedente: “precisamos do livro”. “Precisar de” é transitivo indireto, então o relativo (com a preposição) é objeto indireto."],
+["Assinale a alternativa em que o pronome relativo está empregado de acordo com a norma-padrão.","“A autora cujas obras estudamos virá a Salvador.”",["“A autora cujas as obras estudamos virá a Salvador.”","“A autora que as obras estudamos virá a Salvador.”","“O tempo onde estudávamos juntos acabou.”","“A cidade que moro é quente.”"],"Cujo concorda com o termo seguinte e não admite artigo depois. “Onde” só para lugar; “morar em” exige “em que”."],
+["Em “A vacina [que] os cientistas desenvolveram salvou vidas” e “A vacina [que] salvou vidas foi desenvolvida rapidamente”, o “que” exerce, respectivamente, a função de","objeto direto e sujeito.",["sujeito e objeto direto.","conjunção integrante nos dois casos.","objeto direto nos dois casos.","sujeito nos dois casos."],"“Os cientistas desenvolveram a vacina” (OD). “A vacina salvou vidas” (sujeito). Mesmo pronome, funções diferentes."],
+["Assinale a alternativa em que o “que” é PRONOME RELATIVO.","“O remédio que ela toma é caro.”",["“Ela disse que o remédio é caro.”","“É bom que o remédio seja barato.”","“O remédio é tão caro que ela desistiu.”","“Tenho certeza de que o remédio funciona.”"],"“O remédio o qual ela toma”: retoma “remédio”. Nas outras: integrante (disse isso; isso é bom; certeza disso) e consecutiva (tão… que)."]]},
+
+{id:"sx6",n:6,t:"Orações adverbiais",obj:"Identificar o valor semântico e trocar conectivos mantendo o sentido.",pre:"Níveis 2 e 3 (circunstância; concessiva × adversativa).",
+s:[["Os nove valores",`<p>Fazem papel de <b>adjunto adverbial</b>. Na UNEB, cobra-se o <b>valor semântico</b> e a <b>troca de conectivo mantendo o sentido</b>.</p>
+<div class="sc"><table class="tb"><tr><th>Valor</th><th>Conectivos</th><th>Exemplo</th></tr>
+<tr><td>Causal</td><td>porque, já que, visto que, uma vez que, como (no início)</td><td>“<b>Como</b> chovia, ficou.”</td></tr>
+<tr><td>Consecutiva</td><td>(tão/tanto/tal)… que, de modo que, de sorte que</td><td>“Eram <b>tantas</b> lágrimas <b>que</b> me perguntei…”</td></tr>
+<tr><td>Concessiva</td><td>embora, ainda que, mesmo que, conquanto, apesar de que</td><td>“<b>Embora</b> cansado, estudou.”</td></tr>
+<tr><td>Condicional</td><td>se, caso, desde que (+ subjuntivo), contanto que</td><td>“<b>Se</b> soubesse, teria escrito.”</td></tr>
+<tr><td>Final</td><td>para que, a fim de que, que</td><td>“…<b>para que</b> mudassem suas vidas”</td></tr>
+<tr><td>Temporal</td><td>quando, enquanto, assim que, logo que, depois que</td><td>“<b>Quando</b> se virou, alguém olhava.”</td></tr>
+<tr><td>Conformativa</td><td>conforme, segundo, como (= conforme), consoante</td><td>“<b>Conforme</b> comprovado pelas ciências…”</td></tr>
+<tr><td>Comparativa</td><td>como, (mais/menos)… (do) que, tal qual</td><td>“Mais <b>do que</b> uma crise ambiental…”</td></tr>
+<tr><td>Proporcional</td><td>à medida que, à proporção que, quanto mais… mais</td><td>“<b>À medida que</b> lia, entendia.”</td></tr></table></div>`],
+["Conectivos que mudam de valor",`<ul><li><b>“Como”:</b> no início, com ideia de motivo → causal; = “conforme” → conformativa (“como bem disse o autor”); = “tal qual” → comparativa.</li>
+<li><b>“Desde que”:</b> + subjuntivo → condição (“desde que estude”); + indicativo → tempo (“desde que chegou”).</li>
+<li><b>“À medida que” × “na medida em que”:</b> a primeira é proporção; a segunda, causa.</li>
+<li><b>Causa × consequência:</b> a causa vem antes no tempo; a consequência é o resultado. Na consecutiva, o intensificador (tão, tanto, tal) fica na principal.</li>
+<li><b>Reescrita:</b> ao trocar o conectivo, ajuste o modo e o tempo. “Para que mudassem” (pretérito) não vira “para que mudem” se o resto do texto estiver no passado.</li></ul>`]],
+d:"Decore em pares de sentido: causa ↔ consequência, concessão ↔ condição, tempo ↔ proporção. Os valores vizinhos são os que a banca põe como distratores.",
+a:"A banca troca o conectivo e pergunta se o sentido se mantém. Antes de marcar, leia a frase reescrita inteira e confira o modo verbal.",
+c:"No Nível 7, essas mesmas orações aparecem sem conectivo (reduzidas). Você vai precisar desta tabela para desenvolvê-las.",
+q:[["“[Embora] os sintomas tenham diminuído, o paciente continuará internado.” O conectivo destacado pode ser substituído, sem alteração de sentido, por","ainda que.",["porque.","desde que.","à medida que.","para que."],"Embora = concessão (o fato não impede a principal). Ainda que tem o mesmo valor. “Desde que” seria condição; “porque”, causa."],
+["Em “[Como previa o boletim], choveu à tarde”, a oração destacada expressa","conformidade.",["causa.","comparação.","tempo.","concessão."],"“Conforme previa o boletim”: a chuva aconteceu de acordo com a previsão. O “como” aqui é conformativo, não causal."],
+["“A procura pelo exame foi tão grande [que o sistema saiu do ar].” A oração destacada expressa","consequência.",["causa.","comparação.","finalidade.","proporção."],"Tão… que: o intensificador está na principal e a oração traz o resultado. A queda do sistema é consequência da procura."],
+["“[À medida que a temperatura aumenta], a reação química se acelera.” A oração destacada expressa","proporção.",["causa.","tempo pontual.","condição.","finalidade."],"Os dois processos crescem juntos: proporcional. Cuidado: “na medida em que” seria causal."],
+["“Os agentes visitaram as casas [para que a população se vacinasse].” Mantém-se o sentido e a correção em:","“…a fim de que a população se vacinasse.”",["“…porque a população se vacinasse.”","“…para que a população se vacina.”","“…desde que a população se vacinasse.”","“…embora a população se vacinasse.”"],"Finalidade: “a fim de que” equivale a “para que” e mantém o subjuntivo. “Se vacina” (indicativo) fere a norma; os demais mudam o valor."]]},
+
+{id:"sx7",n:7,t:"Orações reduzidas",obj:"Desenvolver a reduzida e classificá-la pelo conectivo que cabe.",pre:"Níveis 4, 5 e 6 (as orações que podem ser reduzidas).",
+s:[["O método",`<p>São as mesmas orações dos níveis 4 a 6, <b>sem conectivo</b> e com o verbo numa forma nominal: <b>infinitivo</b> (-r), <b>gerúndio</b> (-ndo) ou <b>particípio</b> (-do).</p>
+<p><b>Desenvolva a reduzida:</b> coloque um conectivo e conjugue o verbo. O conectivo que mantém o sentido dá a classificação.</p>
+<div class="sc"><table class="tb"><tr><th>Reduzida</th><th>Desenvolvida</th><th>Classificação</th></tr>
+<tr><td>“É preciso <b>estudar</b>.”</td><td>É preciso que se estude</td><td>Substantiva subjetiva, de infinitivo</td></tr>
+<tr><td>“<b>Ao virar-se</b>, constatou…”</td><td>Quando se virou, constatou</td><td>Adverbial temporal, de infinitivo</td></tr>
+<tr><td>“…nos leva à Itália, <b>fazendo incursões ácidas</b>”</td><td>de modo que faz incursões</td><td>Adverbial de modo, de gerúndio</td></tr>
+<tr><td>“<b>Terminada a prova</b>, saiu.”</td><td>Depois que terminou a prova</td><td>Adverbial temporal, de particípio</td></tr>
+<tr><td>“Vi um menino <b>chorando</b>.”</td><td>um menino que chorava</td><td>Adjetiva, de gerúndio</td></tr></table></div>`],
+["Armadilhas",`<ul><li><b>Locução verbal não é reduzida:</b> “vou <b>estudar</b>”, “está <b>chorando</b>”, “tinha <b>saído</b>” são um verbo só.</li>
+<li><b>“Para + infinitivo”</b> quase sempre é final: “para mudarem” = “para que mudassem”.</li>
+<li><b>Gerúndio é camaleão:</b> pode ser tempo, causa, condição, modo ou concessão. Decida pelo contexto: “<b>Estudando</b>, você passa” (condição: se estudar); “<b>Estando</b> doente, faltou” (causa: como estava).</li></ul>`]],
+d:"Reduzida = oração “sem conectivo”. Ponha o conectivo de volta e ela se entrega.",
+a:"Na UNEB, a reduzida aparece em textos longos e a pergunta é o valor semântico. Desenvolva sempre antes de responder.",
+c:"Com conectivos e formas nominais dominados, o Nível 8 junta todos os “que” que você viu.",
+q:[["“[Terminada a cirurgia], o médico conversou com a família.” A oração destacada é","adverbial temporal, reduzida de particípio.",["adverbial causal, reduzida de gerúndio.","adjetiva, reduzida de particípio.","substantiva subjetiva, reduzida de infinitivo.","coordenada assindética."],"Desenvolvendo: “Depois que a cirurgia terminou”. Particípio + valor de tempo."],
+["“É importante [beber água durante a prova].” A oração destacada é","substantiva subjetiva, reduzida de infinitivo.",["substantiva objetiva direta, reduzida de infinitivo.","adverbial final, reduzida de infinitivo.","adjetiva, reduzida de infinitivo.","parte de uma locução verbal, e não oração."],"“Isso é importante”: a oração é sujeito. Desenvolvida: “É importante que se beba água”."],
+["“[Estudando todos os dias], você será aprovado.” A oração destacada pode ser desenvolvida, mantendo o sentido, como","“Se estudar todos os dias”.",["“Embora estude todos os dias”.","“Para que estude todos os dias”.","“Que estuda todos os dias”.","“Porque estudou todos os dias”."],"A aprovação está condicionada ao estudo (futuro “será”): valor condicional. Concessão inverteria o sentido; “porque estudou” muda o tempo."],
+["Assinale a alternativa em que há oração reduzida.","“Ao entrar na sala, o candidato desligou o celular.”",["“O candidato vai entrar na sala.”","“O candidato estava entrando na sala.”","“O candidato tinha entrado na sala.”","“O candidato deve entrar na sala.”"],"“Ao entrar” = quando entrou (adverbial temporal reduzida de infinitivo). As demais são locuções verbais: um único verbo, uma oração."],
+["“Os estudantes se reuniram [para revisar a matéria].” A oração destacada é adverbial","final, reduzida de infinitivo.",["causal, reduzida de infinitivo.","consecutiva, reduzida de infinitivo.","temporal, reduzida de gerúndio.","concessiva, reduzida de infinitivo."],"Para + infinitivo = para que revisassem. Indica finalidade."]]},
+
+{id:"sx8",n:8,t:"O “que”: o conectivo que costura tudo",obj:"Classificar qualquer “que” com uma sequência de testes.",pre:"Níveis 3 a 6.",
+s:[["A ordem dos testes",`<p>Cada função do “que” corresponde a um nível que você já estudou.</p>
+<div class="sc"><table class="tb"><tr><th>Ordem</th><th>Teste</th><th>Se funcionar →</th><th>Nível</th></tr>
+<tr><td>1º</td><td>Troque por <b>o qual / a qual</b></td><td>Pronome relativo → oração <b>adjetiva</b> (tem função sintática)</td><td>5</td></tr>
+<tr><td>2º</td><td>Troque a oração por <b>isso</b></td><td>Conjunção integrante → oração <b>substantiva</b> (sem função)</td><td>4</td></tr>
+<tr><td>3º</td><td>Troque por <b>porque, de modo que, para que, do que</b></td><td>Conjunção adverbial (causal, consecutiva, final, comparativa)</td><td>6</td></tr>
+<tr><td>4º</td><td>Troque por <b>pois, e, mas</b></td><td>Conjunção coordenativa (explicativa, aditiva, adversativa)</td><td>3</td></tr></table></div>`],
+["Fora do período composto",`<p>Estes não ligam orações:</p><ul><li><b>Pronome interrogativo:</b> “<b>Que</b> houve?” / “Não sei <b>que</b> houve.”</li>
+<li><b>Pronome indefinido</b> (junto de substantivo): “<b>Que</b> dia!”</li><li><b>Advérbio de intensidade</b> (junto de adjetivo): “<b>Que</b> lindo!” (= quão)</li>
+<li><b>Preposição:</b> “tenho <b>que</b> sair” (= tenho de sair)</li><li><b>Partícula expletiva:</b> “nós é <b>que</b> decidimos” (sai sem prejuízo)</li>
+<li><b>Substantivo:</b> “um <b>quê</b> de mistério” (acentuado, com determinante)</li><li><b>Interjeição:</b> “<b>Quê!</b> Você aqui?”</li></ul>`]],
+d:"Sequência fixa: o qual → isso → conectivo adverbial → pois/e/mas. O primeiro teste que funcionar decide.",
+a:"Quase sempre a questão quer saber se é relativo ou integrante, às vezes com os dois na mesma frase.",
+c:"Agora a vírgula (Nível 9) fica fácil: ela depende exatamente do tipo de oração que o conectivo abre.",
+q:[["“Os pesquisadores [que] acompanharam o caso duvidavam [que] alguém pudesse explicá-lo.” Os dois “que” destacados são, respectivamente,","pronome relativo e conjunção integrante.",["conjunção integrante e pronome relativo.","pronomes relativos.","conjunções integrantes.","pronome relativo e conjunção consecutiva."],"1º: “os quais acompanharam” (relativo, retoma pesquisadores). 2º: “duvidavam disso” (integrante, abre objetiva direta)."],
+["Em “Nós é [que] decidimos o horário”, o “que” é","partícula expletiva (de realce).",["pronome relativo.","conjunção integrante.","conjunção causal.","preposição."],"Retirando “é que”, a frase continua perfeita: “Nós decidimos o horário”. É só realce."],
+["Em “Tenho [que] entregar o relatório hoje”, o “que” equivale a","uma preposição (= de).",["um pronome relativo.","uma conjunção integrante.","uma conjunção explicativa.","um advérbio de intensidade."],"“Tenho de entregar”: o “que” liga o auxiliar “ter” ao infinitivo, com valor de preposição."],
+["Em “Fale baixo, [que] o bebê está dormindo”, o “que” é conjunção","coordenativa explicativa.",["integrante.","subordinativa consecutiva.","subordinativa comparativa.","subordinativa final."],"Depois de uma ordem (fale baixo), o “que” justifica o pedido (= pois)."],
+["Em “Ela estuda mais [que] o irmão”, o “que” introduz ideia de","comparação.",["consequência.","causa.","finalidade.","concessão."],"Mais… (do) que: comparativa. O verbo da segunda oração está subentendido (… que o irmão estuda)."]]},
+
+{id:"sx9",n:9,t:"Vírgula: consequência da sintaxe",obj:"Justificar cada vírgula pela estrutura da frase, não pela pausa.",pre:"Todos os níveis anteriores.",
+s:[["O princípio",`<p>A vírgula marca o que <b>saiu da ordem direta</b> (sujeito → verbo → complemento → adjunto) ou o que foi <b>acrescentado</b> como explicação. O que está “colado” na estrutura não leva vírgula.</p>
+<div class="sc"><table class="tb"><tr><th>Nível</th><th>Situação</th><th>Vírgula?</th></tr>
+<tr><td>1</td><td>Entre sujeito e verbo, verbo e complemento, nome e complemento nominal</td><td>❌ <b>Nunca</b></td></tr>
+<tr><td>1</td><td>Aposto explicativo, vocativo, predicativo deslocado, enumeração, zeugma, isto é / ou seja</td><td>✅ Obrigatória</td></tr>
+<tr><td>1</td><td>Adjunto adverbial deslocado</td><td>Curto: facultativa · Longo: recomendada</td></tr>
+<tr><td>3</td><td>Coordenadas assindéticas</td><td>✅</td></tr>
+<tr><td>3</td><td>Antes de mas, pois, portanto, logo</td><td>✅</td></tr>
+<tr><td>3</td><td>Conjunção deslocada (“não passou, porém, na 1ª fase”)</td><td>✅ Entre vírgulas</td></tr>
+<tr><td>3</td><td>Aditiva com “e”</td><td>❌ Em regra. ✅ Com sujeitos diferentes, “e” adversativo ou polissíndeto</td></tr>
+<tr><td>4</td><td>Substantivas</td><td>❌ (são sujeito ou objeto). Exceção: apositiva</td></tr>
+<tr><td>5</td><td>Adjetiva restritiva</td><td>❌</td></tr><tr><td>5</td><td>Adjetiva explicativa</td><td>✅ E muda o sentido</td></tr>
+<tr><td>6/7</td><td>Adverbial anteposta ou intercalada</td><td>✅</td></tr><tr><td>6/7</td><td>Adverbial posposta</td><td>Facultativa</td></tr>
+<tr><td>—</td><td>Orações intercaladas (“disse ele”, “devo dizer”)</td><td>✅ Ou travessões</td></tr></table></div>`],
+["Como resolver questão de vírgula",`<ul><li>Para cada vírgula, diga em voz baixa o <b>motivo</b> (aposto, adverbial anteposta, explicativa…). Se não houver motivo, ela está errada.</li>
+<li>Se a questão pergunta se a retirada “altera o sentido”, pense primeiro na adjetiva (restritiva × explicativa).</li>
+<li>Se a vírgula é <b>facultativa</b>, retirar não prejudica nem a correção nem o sentido. É a resposta-padrão das adverbiais pospostas e dos adjuntos curtos.</li></ul>`]],
+d:"Vírgula não é respiração. Cada vírgula precisa de um motivo sintático que você consiga nomear.",
+a:"Os três itens campeões: vírgula entre sujeito e verbo (sempre errada), vírgula da adjetiva (muda o sentido) e adverbial posposta (facultativa).",
+c:"Fechou a sintaxe. O Nível 10 usa a regência do Nível 1 para resolver a crase.",
+q:[["Assinale a alternativa pontuada de acordo com a norma-padrão.","“Em 2020, os hospitais de Salvador ampliaram os leitos de UTI.”",["“Os hospitais de Salvador, ampliaram os leitos de UTI em 2020.”","“Os hospitais de Salvador ampliaram, os leitos de UTI em 2020.”","“É necessário, que os hospitais ampliem os leitos.”","“Os médicos afirmaram, que os leitos eram insuficientes.”"],"Adjunto adverbial anteposto pode ser isolado. As demais separam sujeito de verbo, verbo de objeto ou a principal da sua substantiva."],
+["“Os moradores que foram vacinados não adoeceram.” Ao inserir vírgulas depois de “moradores” e depois de “vacinados”,","o período continua correto, mas passa a indicar que todos os moradores foram vacinados.",["o período fica incorreto, pois a vírgula separa sujeito e verbo.","o sentido permanece exatamente o mesmo.","o período passa a indicar que só parte dos moradores foi vacinada.","a oração passa a ser substantiva apositiva."],"Com vírgulas, a adjetiva vira explicativa e generaliza: todos foram vacinados. Sem vírgulas (restritiva), só os vacinados não adoeceram."],
+["“Nada mais faz sentido quando se perde a esperança.” Sobre uma vírgula antes de “quando”, é correto afirmar que seria","facultativa, pois a oração adverbial está posposta à principal.",["obrigatória, pois toda oração adverbial deve ser isolada.","proibida, pois separaria o verbo de seu complemento.","obrigatória, pois a oração é adjetiva explicativa.","proibida, pois a oração é substantiva."],"Adverbial temporal depois da principal: vírgula facultativa. É o caso da Q20 da lista Sintaxe 27."],
+["Assinale a alternativa em que a vírgula antes de “e” está justificada.","“O médico saiu cedo, e a enfermeira ficou de plantão.”",["“Os alunos leram, e resumiram o texto.”","“Comprei remédios, e vitaminas.”","“O paciente tomou o remédio, e o xarope.”","“A professora explicou, e corrigiu a prova.”"],"Orações aditivas com sujeitos diferentes (o médico / a enfermeira) admitem vírgula antes de “e”. Nas outras, o sujeito é o mesmo ou o “e” liga termos."],
+["“O candidato estudou bastante; não conseguiu porém aprovação na primeira fase.” Para adequar a pontuação à norma, deve-se","isolar a conjunção “porém” entre vírgulas.",["colocar vírgula apenas depois de “conseguiu”.","substituir “porém” por “portanto”, sem pontuação.","colocar vírgula depois de “candidato”.","retirar o ponto e vírgula."],"Conjunção adversativa deslocada para o meio da oração fica entre vírgulas: “não conseguiu, porém, aprovação”."]]},
+
+{id:"sx10",n:10,t:"Crase: regência + artigo",obj:"Decidir a crase com dois testes rápidos.",pre:"Nível 1 (objeto indireto e complemento nominal: a preposição “a”).",
+s:[["A regra-mãe",`<p>Crase = preposição <b>a</b> (pedida por um verbo ou nome, como no Nível 1) + artigo <b>a</b> (de palavra feminina). Precisa das duas coisas ao mesmo tempo.</p>
+<ul><li><b>Teste do masculino:</b> troque a palavra feminina por uma masculina. Se virar <b>ao</b>, tem crase. “Vou <b>à</b> praia” → vou <b>ao</b> clube.</li>
+<li><b>Teste do “voltar”</b> (nomes de lugar): volto <b>da</b> Bahia → vou <b>à</b> Bahia. Volto <b>de</b> Brasília → vou <b>a</b> Brasília.</li></ul>`],
+["Proibida, obrigatória, facultativa",`<div class="sc"><table class="tb"><tr><th>Caso</th><th>Exemplos</th></tr>
+<tr><td>❌ <b>Proibida</b></td><td>Antes de masculino (a pé), verbo (começou a chover), pronome pessoal e de tratamento (a ele, a Vossa Senhoria; exceto senhora/senhorita), “uma” (chegou a uma conclusão), palavra repetida (cara a cara, frente a frente)</td></tr>
+<tr><td>✅ <b>Obrigatória</b></td><td>Locuções femininas (às vezes, à noite, às pressas, à medida que), horas (às 8h), “à moda de” (bife à milanesa)</td></tr>
+<tr><td>➖ <b>Facultativa</b></td><td>Antes de pronome possessivo feminino (à/a minha mãe), de nome próprio feminino (à/a Maria) e depois de “até” (até à/a praia)</td></tr></table></div>`],
+["Estrutura “de… a”",`<p>Se o primeiro termo tem artigo (<b>da</b>, <b>do</b>), o segundo também tem, e aí vem crase: “<b>da</b> prevenção <b>à</b> reabilitação”, “<b>das</b> 8h <b>às</b> 18h”. Sem artigo no primeiro, não há crase no segundo: “<b>de</b> 8 <b>a</b> 10 horas”, “<b>de</b> segunda <b>a</b> sexta”.</p>`]],
+d:"Troque por masculino: deu “ao”, tem crase. Para lugar: “volto da” → crase; “volto de” → sem crase.",
+a:"A banca mistura casos proibidos (verbo, “uma”, palavra repetida) com obrigatórios. Faça o teste do masculino em cada alternativa.",
+c:"A preposição da crase é a mesma da regência que você viu no Nível 1 e no relativo do Nível 5 (“a que me refiro”).",
+q:[["Assinale a alternativa em que o acento grave está empregado corretamente.","“O paciente foi encaminhado à enfermaria.”",["“Começou à chover no fim da tarde.”","“Fizeram referência à ele na reunião.”","“Os candidatos ficaram frente à frente.”","“Chegou à uma conclusão rapidamente.”"],"Encaminhar a + a enfermaria (ao setor). Não há crase antes de verbo, pronome pessoal, palavra repetida ou “uma”."],
+["Complete: “O tratamento vai da prevenção ___ reabilitação” e “O plantão vai de 7 ___ 19 horas”.","à / a",["a / às","à / às","a / a","às / à"],"“Da… à”: o primeiro termo tem artigo, então o segundo também. “De 7 a 19”: sem artigo no primeiro, sem crase no segundo."],
+["Em qual alternativa o acento grave é FACULTATIVO?","“Entreguei o laudo à minha orientadora.”",["“Fui à farmácia comprar o remédio.”","“Saímos às pressas do hospital.”","“Assisti à palestra sobre vacinas.”","“O plantão termina às 8 horas.”"],"Antes de pronome possessivo feminino, o artigo é opcional, então a crase também. Nas demais ela é obrigatória."],
+["Complete: “Os residentes assistiram ___ cirurgia e voltaram ___ pé ___ residência dos médicos.”","à / a / à",["a / à / à","à / à / a","a / a / a","à / a / a"],"Assistir (ver) pede “a” + a cirurgia: à. “A pé”: masculino, sem crase. Voltar a + a residência: à (voltar ao alojamento)."],
+["Assinale a alternativa INCORRETA quanto ao uso do acento grave.","“Viajamos à Brasília no feriado.”",["“Viajamos à Bahia no feriado.”","“Às vezes, o plantão se estende.”","“A reunião ocorreu à noite.”","“Vestia-se à moda antiga.”"],"Volto de Brasília: o nome não aceita artigo, então não há crase (viajamos a Brasília). Volto da Bahia: à Bahia está certo."]]},
+
+{id:"sx11",n:11,t:"Roteiro de prova e simulado misto",obj:"Aplicar tudo em ordem, como na hora da prova.",pre:"Níveis 1 a 10.",
+s:[["Os 6 passos",`<ol><li><b>Conte os verbos.</b> 1 verbo = período simples. 2 ou mais = composto.</li>
+<li><b>Ache a principal.</b> É a que sobra quando você tira as orações abertas por conectivo.</li>
+<li><b>Olhe o conectivo</b> (ou a forma nominal, se for reduzida) e aplique os testes do Nível 8.</li>
+<li><b>Troque a oração por uma palavra</b> (Nível 2): isso → substantiva; adjetivo → adjetiva; circunstância → adverbial.</li>
+<li><b>Defina a função ou o valor:</b> substantiva → função do “isso”; adjetiva → restritiva/explicativa pela vírgula; adverbial → valor pelo conectivo e pelo contexto.</li>
+<li><b>Se for reescrita</b>, confira três coisas: sentido mantido, conectivo de mesmo valor, tempo e modo verbal compatíveis.</li></ol>`],
+["Armadilhas que a UNEB repete",`<ul><li>Classificar pelo conectivo e não pelo <b>sentido no texto</b> (“como”, “que”, “se” mudam de valor).</li>
+<li>Confundir relativo com integrante.</li><li>Tratar “não apenas… como também” como comparação (é adição).</li>
+<li>Achar que vírgula é pausa de respiração: ela é sintática.</li><li>Esquecer que tirar ou colocar vírgula na adjetiva <b>muda o sentido</b>.</li>
+<li>Classificar “Sabe-se que…” como objetiva direta (é subjetiva).</li></ul>`]],
+d:"Errou aqui? Veja qual passo falhou e volte ao nível correspondente.",
+a:"Questões da UNEB misturam dois ou três níveis numa mesma alternativa. Analise cada parte da alternativa separadamente: uma parte errada invalida tudo.",
+c:"Cada erro neste simulado aponta para um nível. Refaça as questões daquele nível antes de voltar ao Estuda.",
+q:[["“Quando o resultado saiu, os alunos que haviam estudado comemoraram.” A análise correta do período é:","oração subordinada adverbial temporal, oração principal e oração subordinada adjetiva restritiva.",["oração coordenada assindética, oração principal e oração adjetiva explicativa.","oração subordinada adverbial causal, oração principal e oração substantiva objetiva direta.","período simples, pois há um único sujeito.","oração principal, oração adverbial temporal e oração adjetiva explicativa."],"Três verbos. “Quando o resultado saiu” = tempo. “que haviam estudado” = os quais (adjetiva), sem vírgula (restritiva). O que sobra é a principal."],
+["“Apesar de cansados, os residentes concluíram o plantão.” Mantém-se o sentido em:","“Embora estivessem cansados, os residentes concluíram o plantão.”",["“Porque estavam cansados, os residentes concluíram o plantão.”","“Se estivessem cansados, os residentes concluiriam o plantão.”","“Visto que estavam cansados, os residentes concluíram o plantão.”","“Os residentes estavam cansados, portanto concluíram o plantão.”"],"“Apesar de” = concessão. “Embora” mantém a concessão com o subjuntivo. As outras viram causa, condição ou conclusão."],
+["“É provável, que os candidatos, que estudaram sintaxe, acertem mais.” Sobre a pontuação, é correto afirmar:","a primeira vírgula é inadequada, pois separa a oração subjetiva da principal; as demais são possíveis e tornam a adjetiva explicativa.",["todas as vírgulas são obrigatórias.","todas as vírgulas são inadequadas, pois nenhuma oração pode ser isolada.","a primeira vírgula é obrigatória, pois a oração substantiva é apositiva.","as vírgulas da oração adjetiva são obrigatórias e não alteram o sentido."],"“Que os candidatos… acertem mais” é sujeito de “é provável”: não se separa. A adjetiva entre vírgulas é explicativa (todos estudaram sintaxe)."],
+["“Refiro-me à aluna [que] chegou atrasada.” É correto afirmar:","há crase porque “referir-se” exige a preposição “a” e “aluna” admite artigo; o “que” é pronome relativo com função de sujeito.",["há crase facultativa, pois “aluna” é substantivo comum; o “que” é conjunção integrante.","não deveria haver crase, pois “referir-se” é transitivo direto; o “que” é pronome relativo.","há crase porque toda palavra feminina exige acento grave; o “que” é partícula expletiva.","há crase obrigatória; o “que” é pronome relativo com função de objeto direto."],"Refiro-me ao aluno → à aluna. “A qual chegou” → a aluna chegou: o relativo é sujeito."],
+["Em I, “[Como] o professor explicou, a vírgula é sintática”, e em II, “[Como] estava doente, o aluno faltou à prova”, o “como” expressa, respectivamente,","conformidade e causa.",["causa e conformidade.","comparação e causa.","conformidade e comparação.","causa nos dois casos."],"I: conforme o professor explicou. II: porque estava doente (causal anteposta)."]]}
+];
+
+const ctS=l=>l.s.filter((x,k)=>(S.cr||{})[l.id+"~"+k]).length;
+function ctP(l){const r=ctS(l),q=l.q.filter((x,j)=>S.qa[l.id+":"+j]!==undefined).length,c=l.q.filter((x,j)=>S.qa[l.id+":"+j]===1).length,n=l.s.length+l.q.length;
+return{r,q,c,ns:l.s.length,nq:l.q.length,p:n?(r+q)/n:0,dom:r===l.s.length&&q===l.q.length&&c>=Math.ceil(.8*l.q.length)}}
+const ctNext=()=>CT.find(l=>!ctP(l).dom)||null;
+const ctSt=p=>p.dom?'<span class="tag w3">✔ Dominado</span>':p.q===p.nq&&p.r===p.ns?'<span class="tag al">Refazer: menos de 80%</span>':p.p>0?'<span class="tag">Em andamento</span>':'<span class="tag">Não iniciado</span>';
+function ctPg(l){const p=ctP(l);return`<div class="cd"><div class="row"><b>Progresso neste nível</b><span class="big">${Math.round(100*p.p)}%</span></div>${pb(p.p)}<div class="mu" style="margin-top:6px">Teoria ${p.r}/${p.ns} · Questões ${p.q}/${p.nq} (${p.c} certas na 1ª) · ${p.dom?"Nível dominado: +10 pts":"Dominar = teoria lida e 80% de acerto na 1ª tentativa"}</div></div>`}
+function vNivel(l){const i=CT.indexOf(l),pv=CT[i-1],nx=CT[i+1];
+return`<button data-a="cl" data-i="">← Trilha de sintaxe</button><h1>Nível ${l.n} · ${esc(l.t)}</h1><div class="mu">${esc(l.obj)}</div><div style="margin-top:8px"><span class="tag">Pré-requisito: ${esc(l.pre)}</span></div><div id="pg">${ctPg(l)}</div>`
++`<h2>1. Teoria</h2><div class="cd">`+l.s.map((s,k)=>{const id=l.id+"~"+k;return`<div class="sdr"><input type="checkbox" data-a="cr" data-i="${id}" ${(S.cr||{})[id]?"checked":""} title="Marcar como estudado"><details class="sd" ${k===0&&!ctS(l)?"open":""}><summary>${esc(s[0])}</summary><div class="sbd">${s[1]}</div></details></div>`}).join("")+`</div>`
++`<h2>2. Para fixar</h2><div class="ctf"><div class="cd"><b>💡 Macete</b><div>${l.d}</div></div><div class="cd"><b>🎯 Como a UNEB cobra</b><div>${l.a}</div></div><div class="cd"><b>🔗 Conexão</b><div>${l.c}</div></div></div>`
++`<h2>3. Questões modelo UNEB (${l.q.length})</h2><div class="mu">Vale a 1ª tentativa: +2 pts por acerto. Errou? Leia o comentário e anote no seu mapa de erros.</div>`+l.q.map((x,j)=>qcard(l,j)).join("")
++`<div class="row" style="margin-top:18px">${pv?`<button data-a="cl" data-i="${pv.id}">← Nível ${pv.n}</button>`:"<span></span>"}${nx?`<button class="pri" data-a="cl" data-i="${nx.id}">Nível ${nx.n}: ${esc(nx.t)} →</button>`:`<button class="pri" data-a="cl" data-i="">Voltar à trilha</button>`}</div>`}
+function vConteudo(){const l0=cl&&OBJ(cl);if(l0)return vNivel(l0);
+const ps=CT.map(ctP),dom=ps.filter(p=>p.dom).length,tot=ps.reduce((s,p)=>s+p.p,0)/CT.length,cer=ps.reduce((s,p)=>s+p.c,0),nq=ps.reduce((s,p)=>s+p.nq,0),nx=ctNext();
+return`<h1>Conteúdo</h1><div class="mu">Teoria enxuta, complementos e questões no modelo UNEB, em ordem de dificuldade. Cada nível usa o anterior.</div>`
++`<div class="row" style="justify-content:flex-start;margin-top:12px"><span class="tag w4">🧠 Sintaxe</span><span class="tag">Mais matérias em breve</span></div>`
++`<div class="cd nt"><b>Ideia-mestra:</b> uma oração subordinada é só um <b>termo da oração que virou oração</b>. Se você sabe a função de um termo, sabe classificar a oração. Quando travar numa questão, volte um nível: quase sempre o erro está lá.</div>`
++(nx?`<button class="start" data-a="cl" data-i="${nx.id}"><b>👉 Próximo passo: Nível ${nx.n} · ${esc(nx.t)}</b><span>${esc(nx.obj)}</span>${pb(ctP(nx).p)}<span>${Math.round(100*ctP(nx).p)}% concluído · ${nx.q.length} questões</span></button>`:`<div class="cd" style="background:var(--pr);color:#fff"><b>🏁 Sintaxe dominada!</b> Todos os níveis com 80%+ na 1ª tentativa. Agora é volume no Estuda.</div>`)
++`<div class="grid"><div class="cd"><div class="mu">Trilha</div><div class="big">${Math.round(100*tot)}%</div><div class="mu">teoria + questões</div></div><div class="cd"><div class="mu">Níveis dominados</div><div class="big">${dom}/${CT.length}</div><div class="mu">80%+ na 1ª</div></div><div class="cd"><div class="mu">Certas na 1ª</div><div class="big">${cer}/${nq}</div><div class="mu">questões modelo UNEB</div></div></div>`
++CT_ETAPAS.map(([g,ns])=>`<div class="gh">${esc(g)}</div><div class="trl">`+ns.map(n=>{const l=CT[n-1],p=ctP(l);return`<button class="trn ${p.dom?"dm":""} ${nx===l?"nx":""}" data-a="cl" data-i="${l.id}"><span class="trc">${p.dom?"✔":l.n}</span><span class="trb"><b>${esc(l.t)}</b><span class="mu">${esc(l.obj)}</span>${pb(p.p)}<span>${ctSt(p)}<span class="mu">${p.r}/${p.ns} teoria · ${p.c}/${p.nq} certas na 1ª</span></span></span></button>`}).join("")+`</div>`).join("")}
+
+const PBK=r=>[["✅","Acertos","1 por acerto registrado no placar",r.a||0],["🎯","Precisão","+10 por dia com 80%+ de acerto (mín. 10 questões), +5 com 70%+",r.pr||0],["🔥","Constância","+5 por dia com 10+ questões registradas",5*(r.da||0)],["🗓️","Plano","5 × peso de cada tarefa concluída (peso 4 = 20 pts)",5*(r.kw||0)],["🎟️","Fichas","+1 por ficha criada, +3 por ficha resolvida",(r.fc||0)+3*(r.s||0)],["⏰","Revisões","+2 por revisão feita no dia certo",2*(r.rv||0)],["📚","Obras","+1 a cada 2 seções lidas, +2 por questão certa na 1ª",Math.floor((r.rl||0)/2)+2*(r.qo||0)],["🧠","Conteúdo","+1 a cada 2 tópicos estudados, +2 por questão certa na 1ª, +10 por nível dominado",Math.floor((r.cr||0)/2)+2*(r.co||0)+10*(r.cn||0)]];
+const P=r=>r.v>=5?PBK(r).reduce((x,b)=>x+b[3],0):(r.a||0)+10*(r.k||0)+3*(r.s||0)+2*(r.rv||0)+Math.floor((r.rl||0)/4)+(r.qo||0);
+const PAT=[[0,"Responsivo","🫡","Acordou pro jogo: já responde aos estímulos."],[40,"Repositor","📦","Começou a abastecer as prateleiras de conteúdo."],[100,"Empacotador","🛍️","Embala questão atrás de questão."],[200,"Operador de Caixa","🧾","Passa questão no leitor sem travar a fila."],[350,"Fiscal de Prova","🔎","Enxerga pegadinha de longe."],[550,"Encarregado de Setor","📋","Responde por uma matéria inteira."],[800,"Supervisor","🧭","Organiza o próprio estudo e puxa o grupo."],[1100,"Gerente","🏬","Toca a loja inteira sem perder o ritmo."],[1500,"Diretor","💼","Decide o jogo. A vaga já sente a sua presença."],[2000,"Dono do Atacadão","👑","Lenda do grupo. Agora é só buscar o jaleco."]];
+const pat=p=>{let i=0;PAT.forEach((x,j)=>{if(p>=x[0])i=j});return{i,c:PAT[i],n:PAT[i+1]||null}};
+const ptag=p=>{const c=pat(p).c;return`<span class="ptag">${c[2]} ${esc(c[1])}</span>`};
 let ob="",nav=false,TH=(()=>{try{return localStorage.getItem("atc-theme")||"light"}catch(e){return"light"}})();document.documentElement.dataset.theme=TH;
-const NAV=[["inicio","Início","🏠"],["plano","Plano","🗓️"],["obras","Obras","📚"],["fichas","Fichas","🎯"],["painel","Desempenho","📈"],["rank","Ranking","🏆"]];
+const NAV=[["inicio","Início","🏠"],["plano","Plano","🗓️"],["obras","Obras","📚"],["conteudo","Conteúdo","🧠"],["fichas","Fichas","🎯"],["painel","Desempenho","📈"],["rank","Ranking","🏆"]];
 const VIBE=["Hoje é dia de passar o rodo nas questões 🔥","Errou? Vira ficha, volta mais forte 💪","Bora fazer o Atacadão ficar orgulhoso 🧡","Uma questão por vez, uma aprovação de cada vez 🎓","Quem revisa no dia certo ganha ponto e ainda dorme tranquilo 😴","Medicina não vai se aprovar sozinha, né? 🩺"];
 const pb=(p,c)=>`<div class="bar ${c||""}"><i style="width:${Math.round(100*p)}%"></i></div>`;
 const LET="ABCDE";
@@ -746,13 +1050,14 @@ function obP(o){const n1=o.s.filter(s=>!OPT(s)).length,n2=o.q.length,n3=(o.disc|
 const r=o.s.filter((s,k)=>!OPT(s)&&S.rd[o.id+"~"+k]).length,q=o.q.filter((x,j)=>S.qa[o.id+":"+j]!==undefined).length,c=o.q.filter((x,j)=>S.qa[o.id+":"+j]===1).length,a=(o.disc||[]).filter((x,j)=>S.ab[o.id+":"+j]).length,n=n1+n2+n3;
 return{r,q,c,a,n,n1,n2,n3,d:r+q+a,p:n?(r+q+a)/n:0}}
 const sec=(o,s,k)=>{const id=o.id+"~"+k;return`<div class="sdr"><input type="checkbox" data-a="rd" data-i="${id}" ${S.rd[id]?"checked":""} title="Marcar como lido"><details class="sd"><summary>${esc(s.h)}</summary><div class="sbd">${body(s.i)}</div></details></div>`};
+const qtx=(o,t)=>{let h=esc(t).replace(/\n/g,"<br>");if(o.id.startsWith("sx"))h=h.replace(/\[([^\]]+)\]/g,'<b class="hl">$1</b>');return h};
 function qcard(o,j){const id=o.id+":"+j,q=o.q[j],op=opts(o,j),ch=S.qs[id],fin=ch!==undefined;
-return`<div class="cd qz" data-qid="${id}"><div class="mu">Questão ${j+1} de ${o.q.length}</div><div style="margin:4px 0 10px">${esc(q[0])}</div>`
+return`<div class="cd qz" data-qid="${id}"><div class="mu">Questão ${j+1} de ${o.q.length}</div><div style="margin:4px 0 10px">${qtx(o,q[0])}</div>`
 +op.map((x,i)=>{const cls=fin?(x.ok?"ok":i===ch?"er":""):"";return`<button class="op ${cls}" data-a="qa" data-i="${id}" data-v="${i}" ${fin?"disabled":""}><b>${LET[i]}</b><span>${esc(x.t)}</span></button>`}).join("")
-+(fin?`<div class="mu" style="margin-top:8px"><b style="color:var(--${op[ch].ok?"pr":"er"})">${op[ch].ok?"✔ Correta":"✖ Incorreta"}${S.qa[id]===1&&op[ch].ok?" na 1ª tentativa":S.qa[id]===0?" (a pontuação vale só a 1ª tentativa)":""}.</b> ${esc(q[3])}</div><button class="lo" data-a="qr" data-i="${id}" style="margin:8px 0 0">Tentar de novo</button>`:"")+`</div>`}
++(fin?`<div class="mu" style="margin-top:8px"><b style="color:var(--${op[ch].ok?"pr":"er"})">${op[ch].ok?"✔ Correta":"✖ Incorreta"}${S.qa[id]===1&&op[ch].ok?o.id.startsWith("sx")?" na 1ª tentativa: +2 pts":" na 1ª tentativa":S.qa[id]===0?" (a pontuação vale só a 1ª tentativa)":""}.</b> ${esc(q[3])}</div><button class="lo" data-a="qr" data-i="${id}" style="margin:8px 0 0">Tentar de novo</button>`:"")+`</div>`}
 const acard=(o,j)=>{const id=o.id+":"+j;return`<div class="cd"><label class="tk"><input type="checkbox" data-a="ab" data-i="${id}" ${S.ab[id]?"checked":""}><span>${esc(o.disc[j][0])}</span></label><details><summary class="mu">Ver pontos esperados</summary><p>${esc(o.disc[j][1])}</p></details></div>`};
 function pgHtml(o){const p=obP(o);return`<div class="cd"><div class="row"><b>Progresso nesta obra</b><span class="big">${Math.round(100*p.p)}%</span></div>${pb(p.p)}<div class="mu" style="margin-top:6px">Leitura ${p.r}/${p.n1} · Questões respondidas ${p.q}/${p.n2} (${p.c} certas na 1ª)${p.n3?` · Discursivas ${p.a}/${p.n3}`:""}</div></div>`}
-function prg(){const e=$("#pg");if(e&&ob)e.innerHTML=pgHtml(OBJ(ob))}
+function prg(){const e=$("#pg");if(e&&tab==="conteudo"&&cl)e.innerHTML=ctPg(OBJ(cl));else if(e&&ob)e.innerHTML=pgHtml(OBJ(ob))}
 function grp(o){let h="",last=null,open=false;o.s.forEach((s,k)=>{if(s.g!==last){if(open)h+="</div>";h+=`<div class="gh">${esc(s.g)}</div><div class="cd">`;open=true;last=s.g}h+=sec(o,s,k)});return h+(open?"</div>":"")}
 function vObra(o){
 return`<button data-a="obs">← Obras</button><h1>${esc(o.t)}</h1><div class="mu">${esc(o.a)} · ${esc(o.f)} · leitura ≈ ${mins(o)} min</div><div id="pg">${pgHtml(o)}</div>`
@@ -764,11 +1069,11 @@ function vObras(){if(ob)return vObra(OBJ(ob));
 return`<h1>Obras UNEB 2027</h1><div class="mu">Comece pelo cartão amarelo, leia cada obra, responda as questões e feche com a análise final.</div>`+(()=>{const p=obP(INI);return`<button class="start" data-a="ob" data-i="ini"><b style="font-size:1.2em">👉 Comece por aqui</b><span>Como estudar as obras, o mapa das dez e o que conferir antes de fechar cada uma.</span>${pb(p.p)}<span>${Math.round(100*p.p)}% concluído · ≈ ${mins(INI)} min de leitura</span></button>`})()+`<div class="og">`+ALLO.filter(o=>o.id!=="ini").map(o=>{const p=obP(o);return`<button class="oc" data-a="ob" data-i="${o.id}"><b>${esc(o.t)}</b><span class="mu">${esc(o.a)}</span><span class="mu">${esc(o.f)}</span>${pb(p.p)}<span class="mu">${Math.round(100*p.p)}% concluído · ≈ ${mins(o)} min de leitura · ${o.q.length} questões</span></button>`}).join("")+`</div>`}
 function vInicio(){const m=stats(),d=derive(),p=prog(),ms=new Date("2026-12-13T08:20:00")-new Date(),dd=Math.floor(ms/864e5);
 const t=ALLO.reduce((s,o)=>{const x=obP(o);return[s[0]+x.d,s[1]+x.n]},[0,0]);
-const rows=R.filter(r=>r.id!==ME&&r.n&&r.v===4).concat([Object.assign({id:ME,n:S.nick||"Você"},m)]).sort((a,b)=>P(b)-P(a));
+const rows=R.filter(r=>r.id!==ME&&r.n&&r.v>=4).concat([Object.assign({id:ME,n:S.nick||"Você"},m)]).sort((a,b)=>P(b)-P(a));
 const k=(l,v,s)=>`<div class="cd"><div class="mu">${l}</div><div class="big">${v}</div><div class="mu">${s||""}</div></div>`;
 return`<div class="hero"><img src="${LOGO}" alt=""><div><div class="hi">E aí, ${esc(S.nick||"")}! 👋</div><div class="sub">${ms>0?`Prova dia 13/12 às 8h20`:"Dias de prova: confie no processo!"}</div></div>${ms>0?`<div class="sticker"><b>${dd}</b><span>dia${dd===1?"":"s"} pra prova</span></div>`:""}</div><div class="vibe">${VIBE[new Date().getDate()%VIBE.length]}</div>`
-+`<div class="grid" style="margin-top:16px">${k("Pontos",P(m),"no ranking")}${k("Plano",Math.round(100*p.p)+"%","ponderado pelo peso")}${k("Obras",(t[1]?Math.round(100*t[0]/t[1]):0)+"%","leitura e questões")}${k("Fichas ativas",d.act.length,d.due.length+" para rever")}${k("Acerto",m.q?Math.round(100*m.a/m.q)+"%":"-",m.q+" questões")}</div>`
-+`<h2>A galera do Atacadão</h2><div class="cd sc"><table><tr><th>Apelido</th><th>Pts</th><th>Acertos</th><th>%</th><th>Tarefas</th><th>Leitura</th><th>Quest.</th><th>Horas</th></tr>${rows.map(r=>`<tr class="${r.id===ME?"me":""}"><td>${esc(r.n)}${r.id===ME?" (você)":""}</td><td>${P(r)}</td><td>${r.a||0}</td><td>${r.q?Math.round(100*r.a/r.q)+"%":"-"}</td><td>${r.k||0}</td><td>${r.rl||0}</td><td>${r.qo||0}</td><td>${r.h||0}</td></tr>`).join("")}</table></div>`
++`<div class="grid" style="margin-top:16px">${k("Patente",pat(P(m)).c[2]+" "+pat(P(m)).c[1],P(m)+" pts"+(pat(P(m)).n?" · faltam "+(pat(P(m)).n[0]-P(m))+" p/ "+pat(P(m)).n[1]:""))}${k("Conteúdo",Math.round(100*CT.reduce((x,l)=>x+ctP(l).p,0)/CT.length)+"%","trilha de sintaxe")}${k("Plano",Math.round(100*p.p)+"%","ponderado pelo peso")}${k("Obras",(t[1]?Math.round(100*t[0]/t[1]):0)+"%","leitura e questões")}${k("Fichas ativas",d.act.length,d.due.length+" para rever")}${k("Acerto",m.q?Math.round(100*m.a/m.q)+"%":"-",m.q+" questões")}</div>`
++`<h2>A galera do Atacadão</h2><div class="cd sc"><table><tr><th>Apelido</th><th>Patente</th><th>Pts</th><th>Acertos</th><th>%</th><th>Tarefas</th><th>Leitura</th><th>Quest.</th><th>Horas</th></tr>${rows.map(r=>`<tr class="${r.id===ME?"me":""}"><td>${esc(r.n)}${r.id===ME?" (você)":""}</td><td>${ptag(P(r))}</td><td>${P(r)}</td><td>${r.a||0}</td><td>${r.q?Math.round(100*r.a/r.q)+"%":"-"}</td><td>${r.k||0}</td><td>${r.rl||0}</td><td>${r.qo||0}</td><td>${r.h||0}</td></tr>`).join("")}</table></div>`
 +`<h2>Plano por peso</h2>`+pbars()+vHoje()}
 /* ===== MODO GRUPO NA TV (v15) ===== */
 const GKEY="atc-grupo-v1";
@@ -821,6 +1126,7 @@ else if(a==="tved"){GE=!GE}
 else if(a==="tvadd"){const n=($("#tvnm").value||"").trim().slice(0,20);if(n&&!G.m.includes(n)){G.m.push(n);G.who.push(n);set(ref(db,"grupo/m"),G.m).catch(()=>{})}}
 gSave();render();
 const f=document.querySelector(`[data-a="${a}"]`+(i?`[data-i="${CSS.escape(String(i))}"]`:""))||(a==="tvadd"?$("#tvnm"):null)||document.querySelector('.tvw [data-a^="tv"]');if(f&&TV)f.focus()}
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||ME||TV)return;const id=document.activeElement&&document.activeElement.id;if(["lu","lp"].includes(id)){e.preventDefault();const x=$('[data-a="in"]');if(x)x.click()}else if(["su","sp","sp2"].includes(id)){e.preventDefault();const x=$('[data-a="up"]');if(x)x.click()}});
 /* navegação pelas setas do controle remoto */
 document.addEventListener("keydown",e=>{if(!TV)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
 if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="tvnm"){e.preventDefault();tvAct("tvadd");return}
@@ -836,8 +1142,8 @@ tvTickOn();
 function render(){document.body.classList.toggle("tv",TV);if(TV){const ae=document.activeElement,fa=ae&&ae.dataset&&ae.dataset.a,fi=ae&&ae.dataset&&ae.dataset.i,fid=ae&&ae.id;$("#v").innerHTML=vTV();gSync();const nf=fid?document.getElementById(fid):fa?document.querySelector(`[data-a="${fa}"]`+(fi?`[data-i="${CSS.escape(fi)}"]`:"")):null;if(nf)nf.focus();return}
 document.body.classList.toggle("out",!ME);document.body.classList.toggle("nv",nav);
 if(!ME){$("#v").innerHTML=AUTHRDY?loginView():'<div class="cd mu">Carregando…</div>';return}
-$("#sb").innerHTML=`<div class="brand"><img src="${LOGO}" alt=""><b>ATACADÃO<br>do Vestibular</b></div>`+NAV.map(n=>`<button class="nav ${tab===n[0]?"on":""}" data-a="tab" data-i="${n[0]}"><span>${n[2]}</span>${n[1]}</button>`).join("")+`<a class="lk" href="https://estuda.com/banco-de-questoes/" target="_blank" rel="noopener">Banco de questões (Estuda) ↗</a><div class="mu" style="margin-top:auto;padding:10px 4px"><button data-a="theme" class="thm">${TH==="dark"?"☀️ Modo claro":"🌙 Modo escuro"}</button><div style="margin-top:10px">${esc(S.nick||"")} <button data-a="out" class="lo">Sair</button><div style="margin-top:8px">Estuda bem, ou vai pro Atacadão!</div><div>versão 15</div></div></div>`;
-$("#v").innerHTML={inicio:vInicio,plano:vPlano,obras:vObras,fichas:vFichas,painel:vPainel,rank:vRank}[tab]()}
+$("#sb").innerHTML=`<div class="brand"><img src="${LOGO}" alt=""><b>ATACADÃO<br>do Vestibular</b></div>`+NAV.map(n=>`<button class="nav ${tab===n[0]?"on":""}" data-a="tab" data-i="${n[0]}"><span>${n[2]}</span>${n[1]}</button>`).join("")+`<a class="lk" href="https://estuda.com/banco-de-questoes/" target="_blank" rel="noopener">Banco de questões (Estuda) ↗</a><div class="mu" style="margin-top:auto;padding:10px 4px"><button data-a="theme" class="thm">${TH==="dark"?"☀️ Modo claro":"🌙 Modo escuro"}</button><div style="margin-top:10px">${esc(S.nick||"")} <button data-a="out" class="lo">Sair</button><div style="margin-top:6px">${ptag(P(stats()))}</div><div style="margin-top:8px">Estuda bem, ou vai pro Atacadão!</div><div>versão 16</div></div></div>`;
+$("#v").innerHTML={inicio:vInicio,plano:vPlano,obras:vObras,conteudo:vConteudo,fichas:vFichas,painel:vPainel,rank:vRank}[tab]()}
 
 render();
 
