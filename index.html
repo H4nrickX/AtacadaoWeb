@@ -142,6 +142,39 @@ body.out #mn{background:none}
 .thm{width:100%;margin-top:10px;background:#fff;color:#241510;border-color:#241510;font-weight:800}
 :root[data-theme="dark"] .grid .cd:nth-child(5n+2){background:#0f7a45;color:#fff}
 .qt{margin:12px 0;padding:12px 16px;border-left:4px solid #f28c28;background:rgba(242,140,40,.09);border-radius:0 12px 12px 0;font-style:italic;line-height:1.6}.start{display:flex;flex-direction:column;gap:6px;width:100%;margin:14px 0;padding:18px;text-align:left;border-radius:20px;border:3px solid #1d1d1b;background:#ffd23f!important;box-shadow:4px 4px 0 #1d1d1b;font-weight:400}.start,.start *{color:#1d1d1b!important}.start b{font-size:1.25em}.start .bar{background:#fff6cc;border-color:#1d1d1b}
+/* ===== MODO GRUPO NA TV (v15) ===== */
+body.tv #sb,body.tv #tp{display:none}
+body.tv #v{max-width:none;padding:clamp(14px,2.4vw,40px)}
+.tvw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(14px,2vw,32px);font-size:clamp(16px,1.35vw,26px)}
+@media (max-width:900px){.tvw{grid-template-columns:1fr}}
+.tvw .cd{margin:0 0 clamp(14px,1.6vw,26px)}
+.tvw h2{font-size:clamp(13px,1vw,20px);margin:0 0 12px}
+.tvh{display:flex;align-items:center;gap:18px;margin-bottom:clamp(14px,1.6vw,26px)}
+.tvh .hero{flex:1;padding:clamp(14px,1.4vw,24px) clamp(16px,1.8vw,30px)}
+.tvh .hero .hi{font-size:clamp(24px,2.6vw,48px)}
+.tvclk{font-family:var(--fh);font-weight:800;font-size:clamp(64px,10vw,200px);line-height:1;letter-spacing:-.03em;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.tvst{text-align:center;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(13px,1.1vw,22px)}
+.tvst.run{color:var(--pr)}.tvst.pa{color:var(--or2)}
+.tvbt{display:flex;flex-wrap:wrap;gap:clamp(10px,1vw,18px);justify-content:center;margin-top:clamp(12px,1.4vw,24px)}
+.tvbt button,.tvb{font-size:clamp(18px,1.5vw,30px);padding:clamp(10px,1vw,18px) clamp(16px,1.6vw,30px);border-radius:18px}
+.tvw button:focus-visible,.tvw input:focus-visible,.tvh button:focus-visible{outline:5px solid var(--ye);outline-offset:4px}
+.tvch{display:flex;flex-wrap:wrap;gap:clamp(8px,.8vw,14px)}
+.tvch button{font-size:clamp(16px,1.3vw,26px);padding:clamp(8px,.8vw,14px) clamp(14px,1.3vw,24px);border-radius:99px;background:var(--cd)}
+.tvch button.in{background:var(--pr);color:#fff}
+.tvch.ed button{background:#ffc9c2;color:var(--ln)}
+.tvad{display:flex;gap:10px;margin-top:14px}.tvad input{flex:1;min-width:0;font-size:clamp(16px,1.3vw,26px);padding:clamp(8px,.8vw,14px)}
+.tvrk{display:grid;gap:clamp(10px,1vw,18px)}
+.tvrk .row{margin:0}.tvrk b{font-size:clamp(18px,1.5vw,30px)}.tvrk .big{font-size:clamp(22px,2vw,40px)}
+.tvrk .live{color:var(--pr);font-weight:800;font-size:.7em;margin-left:6px}
+.tvk{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1vw,18px)}
+.tvk .cd{margin:0;text-align:center}.tvk .big{font-size:clamp(24px,2.4vw,48px)}
+.tvk .cd:nth-child(1){background:var(--or);color:#fff}.tvk .cd:nth-child(2){background:var(--pr);color:#fff}.tvk .cd:nth-child(3){background:var(--ye);color:var(--ln)}
+.tvk .cd .mu{color:inherit;opacity:.85;font-size:clamp(13px,1vw,20px);font-weight:700}
+:root[data-theme="dark"] .tvk .cd:nth-child(2){background:#0f7a45}
+.tvhs{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px dashed var(--bd)}.tvhs:last-child{border-bottom:0}
+.tvhs button{font-size:.8em;padding:4px 12px;box-shadow:2px 2px 0 var(--ln)}
+.tvsy{font-size:clamp(12px,.9vw,18px);font-weight:700}
+.tventry{display:block;width:100%;max-width:420px;margin:16px auto 0;padding:14px;font-size:16px;background:var(--ye);color:var(--ln)}
 </style></head><body>
 <div id="app"><aside id="sb"></aside><div id="sc" data-a="menu"></div><div id="mn"><div id="tp"><button data-a="menu" aria-label="Menu">☰</button><b>Atacadão do Vestibular</b></div><main id="v"></main></div></div>
 <script type="module">
@@ -605,7 +638,7 @@ function save(){S.t=Date.now();try{if(ME)localStorage.setItem(KEY+"-"+ME,JSON.st
 const ld=k=>{try{const r=JSON.parse(localStorage.getItem(k)||"null");return r&&r.f?r:null}catch(e){return null}};
 let AUTHRDY=false,lerr="",unsub=null;
 const mail=n=>n.includes("@")?n.trim().toLowerCase():n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")+"@atacadao.app";
-const loginView=()=>`<div style="text-align:center;margin:30px 0 14px"><img src="${LOGO}" alt="" style="width:110px"></div><div class="cd f" style="max-width:420px;margin:0 auto"><b>Entrar no Atacadão do Vestibular</b><div class="mu">Use o mesmo apelido e senha em qualquer aparelho: seus dados e pontos ficam na sua conta. Anote a senha: sem e-mail real não há recuperação.</div><input id="lu" placeholder="Apelido (ex.: joao)" autocapitalize="none" autocomplete="username"><input id="lp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password"><button class="pri" data-a="in">Entrar</button><button data-a="up">Criar conta</button>${lerr?`<div style="color:var(--er)">${esc(lerr)}</div>`:""}</div>`;
+const loginView=()=>`<div style="text-align:center;margin:30px 0 14px"><img src="${LOGO}" alt="" style="width:110px"></div><div class="cd f" style="max-width:420px;margin:0 auto"><b>Entrar no Atacadão do Vestibular</b><div class="mu">Use o mesmo apelido e senha em qualquer aparelho: seus dados e pontos ficam na sua conta. Anote a senha: sem e-mail real não há recuperação.</div><input id="lu" placeholder="Apelido (ex.: joao)" autocapitalize="none" autocomplete="username"><input id="lp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password"><button class="pri" data-a="in">Entrar</button><button data-a="up">Criar conta</button>${lerr?`<div style="color:var(--er)">${esc(lerr)}</div>`:""}</div><button class="tventry" data-a="tvopen">📺 Modo grupo na TV</button>`;
 onAuthStateChanged(auth,async u=>{AUTHRDY=true;
 if(!u||u.isAnonymous){if(u)signOut(auth);ME="";S={f:[],p:{},k:{},t:0};R=[];if(unsub){unsub();unsub=null}render();return}
 ME=u.uid;let rem=null;
@@ -661,6 +694,7 @@ h+=l.map((r,i)=>{const nm=r.id===ME?"Você":(r.n||"Amigo "+(i+1));return`<div cl
 return h+(l.length<4?`<div class="mu">Faltam ${4-l.length} do grupo: cada amigo aparece depois de abrir o link uma vez.</div>`:"")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=b.dataset.i,f=S.f.find(x=>x.id===i);
 if(a==="tab"){tab=i;ob="";pend=null;nav=false;scrollTo(0,0)}
+else if(a.startsWith("tv")){if(a==="tvopen"){TV=true;if(location.hash!=="#tv")location.hash="tv";render();const f=$("#v .tvbt button");if(f)f.focus()}else tvAct(a,i);return}
 else if(a==="menu"){nav=!nav}
 else if(a==="theme"){TH=TH==="dark"?"light":"dark";document.documentElement.dataset.theme=TH;try{localStorage.setItem("atc-theme",TH)}catch(e){}}
 else if(a==="ob"){ob=i;scrollTo(0,0)}
@@ -736,9 +770,73 @@ return`<div class="hero"><img src="${LOGO}" alt=""><div><div class="hi">E aí, $
 +`<div class="grid" style="margin-top:16px">${k("Pontos",P(m),"no ranking")}${k("Plano",Math.round(100*p.p)+"%","ponderado pelo peso")}${k("Obras",(t[1]?Math.round(100*t[0]/t[1]):0)+"%","leitura e questões")}${k("Fichas ativas",d.act.length,d.due.length+" para rever")}${k("Acerto",m.q?Math.round(100*m.a/m.q)+"%":"-",m.q+" questões")}</div>`
 +`<h2>A galera do Atacadão</h2><div class="cd sc"><table><tr><th>Apelido</th><th>Pts</th><th>Acertos</th><th>%</th><th>Tarefas</th><th>Leitura</th><th>Quest.</th><th>Horas</th></tr>${rows.map(r=>`<tr class="${r.id===ME?"me":""}"><td>${esc(r.n)}${r.id===ME?" (você)":""}</td><td>${P(r)}</td><td>${r.a||0}</td><td>${r.q?Math.round(100*r.a/r.q)+"%":"-"}</td><td>${r.k||0}</td><td>${r.rl||0}</td><td>${r.qo||0}</td><td>${r.h||0}</td></tr>`).join("")}</table></div>`
 +`<h2>Plano por peso</h2>`+pbars()+vHoje()}
-function render(){document.body.classList.toggle("out",!ME);document.body.classList.toggle("nv",nav);
+/* ===== MODO GRUPO NA TV (v15) ===== */
+const GKEY="atc-grupo-v1";
+let TV=location.hash==="#tv",GE=false,GP=null,GSY="",gUnsub=null,gTick=null;
+let G=(()=>{try{const r=JSON.parse(localStorage.getItem(GKEY)||"null");if(r&&r.s)return Object.assign({m:[],who:[],on:null},r)}catch(e){}return{m:[],s:[],who:[],on:null}})();
+const gSave=()=>{try{localStorage.setItem(GKEY,JSON.stringify(G))}catch(e){}};
+const gEl=()=>{const o=G.on;return o?Math.max(0,o.acc+(o.t0?Date.now()-o.t0:0)):0};
+const hms=ms=>{const s=Math.floor(ms/1000);return p2(Math.floor(s/3600))+":"+p2(Math.floor(s/60)%60)+":"+p2(s%60)};
+const hm=min=>{min=Math.round(min);const h=Math.floor(min/60),m=min%60;return h?(h+"h"+(m?" "+p2(m):"")):m+"min"};
+function gPush(s){set(ref(db,"grupo/s/"+s.id),{d:s.d,ini:s.ini,min:s.min,who:s.who}).then(()=>{s.sy=1;gSave()}).catch(()=>{})}
+function gSync(){if(gUnsub)return;
+gUnsub=onValue(ref(db,"grupo"),sn=>{const v=sn.val()||{},rs=v.s||{},loc=G.s.filter(s=>!s.sy&&!rs[s.id]);
+G.s=Object.keys(rs).map(id=>Object.assign({id,sy:1},rs[id],{who:rs[id].who||[]})).concat(loc).sort((a,b)=>b.ini-a.ini);
+if(Array.isArray(v.m))G.m=Array.from(new Set(v.m.concat(G.m)));
+GSY="ok";gSave();loc.forEach(gPush);if(TV)render()},()=>{GSY="off";gUnsub=null;if(TV)render()})}
+function gTot(){const pp={},t=today();let tot=0,hj=0;G.m.forEach(n=>pp[n]=0);
+G.s.forEach(s=>{tot+=s.min;if(s.d===t)hj+=s.min;s.who.forEach(n=>pp[n]=(pp[n]||0)+s.min)});
+const lv=G.on?gEl()/60000:0;if(lv){tot+=lv;hj+=lv;G.who.forEach(n=>pp[n]=(pp[n]||0)+lv)}
+return{tot,hj,pp,n:G.s.length}}
+function tvRank(){const{pp}=gTot(),l=Object.entries(pp).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...l.map(x=>x[1])),md=["🥇","🥈","🥉"],run=G.on&&G.on.t0;
+if(!l.length)return'<div class="mu">Adicione os nomes do grupo para montar o ranking.</div>';
+return l.map(([n,v],i)=>`<div><div class="row"><b>${v>0?md[i]||i+1+"º":"·"} ${esc(n)}${run&&G.who.includes(n)?'<span class="live">● estudando</span>':""}</b><span class="big">${hm(v)}</span></div><div class="bar ${i?"":"g"}"><i style="width:${100*v/mx}%"></i></div></div>`).join("")}
+function tvKpi(){const t=gTot();return`<div class="cd"><div class="mu">Hoje</div><div class="big">${hm(t.hj)}</div></div><div class="cd"><div class="mu">Total do grupo</div><div class="big">${hm(t.tot)}</div></div><div class="cd"><div class="mu">Encontros</div><div class="big">${t.n}</div></div>`}
+function vTV(){const o=G.on,run=o&&o.t0,el=gEl(),st=run?"run":o?"pa":"";
+const bt=!o?`<button class="pri" data-a="tvgo" autofocus>▶ Iniciar</button><button data-a="tvadj" data-i="15">+15 min</button>`
+:`<button class="pri" data-a="${run?"tvpa":"tvgo"}">${run?"⏸ Pausar":"▶ Retomar"}</button><button data-a="tvadj" data-i="-15">−15 min</button><button data-a="tvadj" data-i="15">+15 min</button><button class="ok" data-a="tvend">■ Encerrar e salvar</button>${run?"":`<button data-a="tvdis">${GP==="dis"?"Confirmar descarte":"Descartar"}</button>`}`;
+const hist=G.s.slice(0,6).map(s=>`<div class="tvhs"><span><b>${fmt(s.d)}</b> · ${hm(s.min)} · <span class="mu">${esc(s.who.join(", ")||"sem nomes")}</span></span><button data-a="tvdel" data-i="${s.id}">${GP===s.id?"Apagar?":"×"}</button></div>`).join("")||'<div class="mu">Nenhum encontro registrado ainda.</div>';
+return`<div class="tvh"><div class="hero"><img src="${LOGO}" alt=""><div><div class="hi">Estudo em grupo</div><div class="sub">Cronômetro do encontro e ranking de horas</div></div></div><button class="tvb" data-a="tvout">← Sair</button></div>
+<div class="tvw"><div>
+<div class="cd"><div class="tvclk" id="tvclk">${hms(el)}</div><div class="tvst ${st}">${run?"● Cronometrando":o?"Pausado":"Pronto para começar"}</div><div class="tvbt">${bt}</div></div>
+<div class="cd"><h2>Quem está estudando agora</h2><div class="tvch ${GE?"ed":""}">${G.m.map(n=>`<button class="${G.who.includes(n)?"in":""}" data-a="tvwho" data-i="${esc(n)}">${GE?"× ":G.who.includes(n)?"✓ ":""}${esc(n)}</button>`).join("")}<button data-a="tved">${GE?"Concluir":G.m.length?"Editar nomes":"+ Adicionar nomes"}</button></div>
+${GE?`<div class="tvad"><input id="tvnm" maxlength="20" placeholder="Nome (ex.: João)"><button class="pri" data-a="tvadd">Adicionar</button></div><div class="mu" style="margin-top:8px">Toque num nome para removê-lo.</div>`:""}</div>
+<div class="tvk">${tvKpi()}</div>
+</div><div>
+<div class="cd"><h2>Ranking de horas</h2><div class="tvrk" id="tvrk">${tvRank()}</div></div>
+<div class="cd"><h2>Últimos encontros</h2>${hist}<div class="tvsy mu" style="margin-top:10px">${GSY==="ok"?"✓ Sincronizado: aparece em qualquer aparelho":GSY==="off"?"Salvo só neste aparelho (sem acesso ao banco online)":"Conectando…"}</div></div>
+</div></div>`}
+function tvTickOn(){clearInterval(gTick);gTick=setInterval(()=>{if(!TV)return;const c=$("#tvclk");if(c)c.textContent=hms(gEl());
+if(G.on&&G.on.t0&&Date.now()%15000<1000){const r=$("#tvrk");if(r)r.innerHTML=tvRank();const k=$(".tvk");if(k)k.innerHTML=tvKpi()}},1000)}
+function tvAct(a,i){const o=G.on;GP=a==="tvdel"||a==="tvdis"?GP:null;
+if(a==="tvout"){TV=false;GE=false;history.replaceState(null,"",location.pathname+location.search)}
+else if(a==="tvgo"){if(!o)G.on={acc:0,t0:Date.now(),ini:Date.now()};else if(!o.t0)o.t0=Date.now()}
+else if(a==="tvpa"&&o&&o.t0){o.acc+=Date.now()-o.t0;o.t0=0}
+else if(a==="tvadj"){if(!G.on)G.on={acc:0,t0:0,ini:Date.now()};G.on.acc=Math.max(-(G.on.t0?Date.now()-G.on.t0:0),G.on.acc+(+i)*60000)}
+else if(a==="tvend"&&o){const min=Math.round(gEl()/60000);if(min>0){const s={id:rid()+Date.now().toString(36),d:ymd(new Date(o.ini)),ini:o.ini,min,who:G.who.slice()};G.s.unshift(s);gPush(s)}G.on=null}
+else if(a==="tvdis"){if(GP==="dis"){G.on=null;GP=null}else GP="dis"}
+else if(a==="tvdel"){if(GP===i){G.s=G.s.filter(s=>s.id!==i);GP=null;set(ref(db,"grupo/s/"+i),null).catch(()=>{})}else GP=i}
+else if(a==="tvwho"){if(GE){G.m=G.m.filter(n=>n!==i);G.who=G.who.filter(n=>n!==i);set(ref(db,"grupo/m"),G.m).catch(()=>{})}else G.who=G.who.includes(i)?G.who.filter(n=>n!==i):G.who.concat(i)}
+else if(a==="tved"){GE=!GE}
+else if(a==="tvadd"){const n=($("#tvnm").value||"").trim().slice(0,20);if(n&&!G.m.includes(n)){G.m.push(n);G.who.push(n);set(ref(db,"grupo/m"),G.m).catch(()=>{})}}
+gSave();render();
+const f=document.querySelector(`[data-a="${a}"]`+(i?`[data-i="${CSS.escape(String(i))}"]`:""))||(a==="tvadd"?$("#tvnm"):null)||document.querySelector('.tvw [data-a^="tv"]');if(f&&TV)f.focus()}
+/* navegação pelas setas do controle remoto */
+document.addEventListener("keydown",e=>{if(!TV)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+if(e.key==="Enter"&&document.activeElement&&document.activeElement.id==="tvnm"){e.preventDefault();tvAct("tvadd");return}
+if(!d)return;const els=[...document.querySelectorAll("#v button,#v input")],c=document.activeElement;
+if(!els.includes(c)){e.preventDefault();(document.querySelector("#v .tvbt button")||els[0]).focus();return}
+if(c.tagName==="INPUT"&&d[0])return;
+const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+els.forEach(el=>{if(el===c)return;const q=el.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,along=x*d[0]+y*d[1];if(along<=4)return;const s=along+2*Math.abs(d[0]?y:x);if(s<bs){bs=s;best=el}});
+if(best){e.preventDefault();best.focus();best.scrollIntoView({block:"nearest",behavior:"smooth"})}});
+addEventListener("hashchange",()=>{const w=location.hash==="#tv";if(w!==TV){TV=w;GE=false;render()}});
+tvTickOn();
+
+function render(){document.body.classList.toggle("tv",TV);if(TV){const ae=document.activeElement,fa=ae&&ae.dataset&&ae.dataset.a,fi=ae&&ae.dataset&&ae.dataset.i,fid=ae&&ae.id;$("#v").innerHTML=vTV();gSync();const nf=fid?document.getElementById(fid):fa?document.querySelector(`[data-a="${fa}"]`+(fi?`[data-i="${CSS.escape(fi)}"]`:"")):null;if(nf)nf.focus();return}
+document.body.classList.toggle("out",!ME);document.body.classList.toggle("nv",nav);
 if(!ME){$("#v").innerHTML=AUTHRDY?loginView():'<div class="cd mu">Carregando…</div>';return}
-$("#sb").innerHTML=`<div class="brand"><img src="${LOGO}" alt=""><b>ATACADÃO<br>do Vestibular</b></div>`+NAV.map(n=>`<button class="nav ${tab===n[0]?"on":""}" data-a="tab" data-i="${n[0]}"><span>${n[2]}</span>${n[1]}</button>`).join("")+`<a class="lk" href="https://estuda.com/banco-de-questoes/" target="_blank" rel="noopener">Banco de questões (Estuda) ↗</a><div class="mu" style="margin-top:auto;padding:10px 4px"><button data-a="theme" class="thm">${TH==="dark"?"☀️ Modo claro":"🌙 Modo escuro"}</button><div style="margin-top:10px">${esc(S.nick||"")} <button data-a="out" class="lo">Sair</button><div style="margin-top:8px">Estuda bem, ou vai pro Atacadão!</div><div>versão 14</div></div></div>`;
+$("#sb").innerHTML=`<div class="brand"><img src="${LOGO}" alt=""><b>ATACADÃO<br>do Vestibular</b></div>`+NAV.map(n=>`<button class="nav ${tab===n[0]?"on":""}" data-a="tab" data-i="${n[0]}"><span>${n[2]}</span>${n[1]}</button>`).join("")+`<a class="lk" href="https://estuda.com/banco-de-questoes/" target="_blank" rel="noopener">Banco de questões (Estuda) ↗</a><div class="mu" style="margin-top:auto;padding:10px 4px"><button data-a="theme" class="thm">${TH==="dark"?"☀️ Modo claro":"🌙 Modo escuro"}</button><div style="margin-top:10px">${esc(S.nick||"")} <button data-a="out" class="lo">Sair</button><div style="margin-top:8px">Estuda bem, ou vai pro Atacadão!</div><div>versão 15</div></div></div>`;
 $("#v").innerHTML={inicio:vInicio,plano:vPlano,obras:vObras,fichas:vFichas,painel:vPainel,rank:vRank}[tab]()}
 
 render();
